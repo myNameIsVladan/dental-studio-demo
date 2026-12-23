@@ -1,0 +1,99 @@
+/* Zajedničko za prototipe šablona: fontovi, osnova, otkrivanje pri skrolu i prikaz zakazivanja. */
+@font-face{font-family:Anton;src:url(fontovi/anton-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Anton;src:url(fontovi/anton-latin-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}
+@font-face{font-family:Bodoni;src:url(fontovi/bodoni-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Bodoni;src:url(fontovi/bodoni-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}
+@font-face{font-family:Bodoni;font-style:italic;src:url(fontovi/bodoni-italic-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Bodoni;font-style:italic;src:url(fontovi/bodoni-italic-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}
+@font-face{font-family:Mont;src:url(fontovi/montserrat-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Mont;src:url(fontovi/montserrat-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Mont,system-ui,sans-serif;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+ul{list-style:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.traka-probna{background:#111;color:#fff;font:500 12px/1.5 system-ui,sans-serif;text-align:center;padding:7px 12px}
+.pokriva{width:100%;height:100%;object-fit:cover}
+.primjer{font:600 10px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+
+/* Otkrivanje pri skrolu: bez skripte je sve vidljivo. */
+.js [data-otkrij]{opacity:0;transform:translateY(42px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--kasni,0s)}
+.js [data-otkrij].vidi{opacity:1;transform:none}
+.js [data-zavjesa]{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.76,0,.18,1)}
+.js [data-zavjesa].vidi{clip-path:inset(0)}
+
+/* Poređenje prije i poslije: lijevo od linije je „prije“, a linija se pomjera i prstom i tastaturom. */
+.pp{position:relative;--x:50%;overflow:hidden;user-select:none}
+.pp img{width:100%;height:100%;object-fit:cover}
+.pp .pp-prije{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.pp .pp-linija{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.pp .pp-linija::after{content:"‹ ›";position:absolute;top:50%;left:50%;translate:-50% -50%;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:#1b2233;font:700 17px/1 system-ui,sans-serif;white-space:nowrap;box-shadow:0 6px 24px #0005}
+.pp b{position:absolute;bottom:16px;padding:6px 14px;border-radius:99px;background:#0009;color:#fff;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+.pp b.lijevo{left:16px}.pp b.desno{right:16px}
+.pp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.pp:focus-within{outline:3px solid currentColor;outline-offset:3px}
+
+/* Traka koja klizi */
+.klizi{overflow:hidden;white-space:nowrap}
+.klizi>div{display:inline-flex;animation:klizi var(--brzina,26s) linear infinite}
+.klizi.nazad>div{animation-direction:reverse}
+.klizi span{padding-right:.6em}
+@keyframes klizi{to{transform:translateX(-50%)}}
+
+/* Zakazivanje (samo prikaz) */
+.zk{display:grid;gap:18px;text-align:left}
+.zk fieldset{border:0}
+.zk legend{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;opacity:.7}
+.zk .niz{display:flex;flex-wrap:wrap;gap:8px}
+.zk input{position:absolute;opacity:0;width:1px;height:1px}
+.zk .niz label{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--zk-linija);border-radius:var(--zk-r,2px);cursor:pointer;font-size:14px;transition:background .2s,color .2s,transform .2s}
+.zk .niz label:hover{transform:translateY(-2px)}
+.zk input:checked+label{background:var(--zk-izbor);border-color:var(--zk-izbor);color:var(--zk-izbor-tekst)}
+.zk input:focus-visible+label{outline:3px solid var(--zk-izbor);outline-offset:2px}
+.zk .barberi{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+.zk .barberi span{display:flex}
+.zk .barberi label{flex:1;display:grid;justify-items:center;align-content:start;gap:3px;padding:14px 8px 12px;border:1px solid var(--zk-linija);border-radius:var(--zk-r,2px);cursor:pointer;text-align:center;transition:background .2s,color .2s,transform .2s}
+.zk .barberi label:hover{transform:translateY(-3px)}
+.zk .barberi img,.zk .barberi i{width:58px;height:58px;border-radius:50%;object-fit:cover;margin-bottom:6px}
+.zk .barberi i{display:grid;place-items:center;border:1px solid currentColor;font-style:normal;font-size:20px}
+.zk .barberi b{font-size:13px}
+.zk .barberi label small{font-size:10px;line-height:1.3}
+.zk .kal{border:1px solid var(--zk-linija);border-radius:var(--zk-r,2px);padding:10px;max-width:420px;width:100%;margin-inline:auto}
+.zk .kal-glava{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.zk .kal button,.zk .termini button{font:inherit;color:inherit;background:transparent;border:1px solid transparent;cursor:pointer;border-radius:var(--zk-r,2px)}
+.zk .kal-glava button{width:44px;height:40px;font-size:22px;border-color:var(--zk-linija)}
+.zk .kal-mreza{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.zk .kal-dan{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;padding:4px 0}
+.zk .kal-mreza button{min-height:40px;font-size:14px;border-color:var(--zk-linija);transition:background .15s,color .15s}
+.zk .kal button:disabled{opacity:.28;cursor:default;border-color:transparent}
+.zk .kal-mreza button.puno{text-decoration:line-through}
+.zk .kal-mreza button:not(:disabled):hover,.zk .termini button:hover{border-color:var(--zk-izbor)}
+.zk .kal-mreza button[aria-pressed="true"],.zk .termini button[aria-pressed="true"]{background:var(--zk-izbor);border-color:var(--zk-izbor);color:var(--zk-izbor-tekst)}
+.zk .termini .niz{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+.zk .termini button{min-height:44px;font-size:14px;border-color:var(--zk-linija);animation:ulaz .35s ease both}
+.zk .termini .prazno{font-size:14px;opacity:.7}
+.zk .potvrdi:disabled{opacity:.4;cursor:default}
+.zk .potvrdi{min-height:54px;border:0;cursor:pointer;background:var(--zk-izbor);color:var(--zk-izbor-tekst);font:700 14px Mont,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:var(--zk-r,2px)}
+.zk .poruka{display:none;font-size:14px;border-left:3px solid var(--zk-izbor);padding:8px 14px}
+.zk.gotovo .poruka{display:block;animation:ulaz .5s ease both}
+.zk small{font-size:12px;opacity:.65}
+@keyframes ulaz{from{opacity:0;transform:translateY(8px)}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js [data-otkrij]{opacity:1;transform:none}
+  .js [data-zavjesa]{clip-path:inset(0)}
+}
+@font-face{font-family:Familjen;src:url(fontovi/familjen-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Familjen;src:url(fontovi/familjen-grotesk-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}
+/* Inter (sans) i Instrument Serif (naglašene riječi), OFL, lokalno */
+@font-face{font-family:Inter;src:url(fontovi/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Inter;src:url(fontovi/inter-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}
+@font-face{font-family:Instrument;src:url(fontovi/instrument-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Instrument;src:url(fontovi/instrument-latin-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}
+@font-face{font-family:Instrument;font-style:italic;src:url(fontovi/instrument-italic-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Instrument;font-style:italic;src:url(fontovi/instrument-italic-latin-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}
