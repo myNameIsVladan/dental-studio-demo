@@ -2,8 +2,8 @@
 
 **Pogledajte:** https://mynameisvladan.github.io/dental-studio-demo/
 
-Jedna stranica u prvom licu: ko vas prima, kako teče prva posjeta, izbor po problemu,
-cijene, pitanja i zakazivanje u tri koraka. Prilagođena telefonu.
+Sajt klinike u jednoj stranici: put implanta i ispravljanje zuba koji se odvijaju dok skrolujete,
+poređenje prije i poslije prstom, tretmani, cijene, pitanja i zahtjev za termin. Prilagođena telefonu.
 
 Demo: ime, cijene, utisci i podaci su primjer, a zakazivanje ništa ne šalje.
 

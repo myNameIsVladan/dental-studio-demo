@@ -13,370 +13,614 @@
 <body>
 <div class="traka-probna">Demo · uradio <a href="https://vladandjurovic.me" style="color:inherit">Vladan Đurović</a> · Podaci su primjer.</div>
 <style>
-:root{--pap:#f5f1ea;--pijesak:#ebe3d5;--bijela:#fff;--tinta:#141a1a;--sivo:#5c6462;--linija:#141a1a1a;--tirkiz:#0a3b3d;--tirkiz2:#115356;--menta:#bdecd9;--r:28px;--zk-linija:#141a1a2e;--zk-izbor:#0a3b3d;--zk-izbor-tekst:#fff;--zk-r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--pap:#f2f1ed;--bijela:#fff;--tinta:#0d1b1c;--sivo:#566362;--linija:#0d1b1c1a;--tirkiz:#0a3b3d;--tirkiz2:#115356;--menta:#bdecd9;--r:28px;--zk-linija:#0d1b1c2e;--zk-izbor:#0a3b3d;--zk-izbor-tekst:#fff;--zk-r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
 html{scroll-padding-top:100px}
 body{background:var(--pap);color:var(--tinta);font-family:Inter,system-ui,sans-serif;font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
 main{overflow-x:clip}
-h1,h2,h3{font-weight:500;line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:500;line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
 p{text-wrap:pretty}
-h1 em,h2 em,h3 em,blockquote em,.potpis{font-family:Instrument,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.015em}
-h1 em,h2 em{font-size:1.1em}
-a:focus-visible,button:focus-visible,summary:focus-visible,label:focus-within{outline:3px solid var(--tirkiz2);outline-offset:3px;border-radius:12px}
-.omot{width:min(1200px,100% - 48px);margin-inline:auto}
-.kapa{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--sivo);margin-bottom:22px}
-.kapa b{display:grid;place-items:center;min-width:30px;height:30px;padding:0 9px;border-radius:99px;border:1px solid var(--linija);font-weight:500;font-size:12px;color:var(--tinta)}
-.tamno .kapa{color:#ffffffb3}.tamno .kapa b{border-color:#ffffff40;color:#fff}
-.naslov{font-size:clamp(36px,5vw,72px)}
+h1 em,h2 em,h3 em,.recenica em,.traka em{font-family:Instrument,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.015em;font-size:1.12em}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--tirkiz2);outline-offset:3px;border-radius:12px}
+.omot{width:min(1240px,100% - 48px);margin-inline:auto}
+.kapa{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--sivo);margin-bottom:22px}
+.kapa::before{content:"+";font-size:15px;color:var(--tirkiz2)}
+.tamno .kapa{color:#ffffffb3}.tamno .kapa::before{color:var(--menta)}
+.naslov{font-size:clamp(38px,5.6vw,80px)}
 .uvodna{max-width:46ch;color:var(--sivo);font-size:17.5px}
-.dugme{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 26px;border:1px solid var(--tinta);border-radius:99px;text-decoration:none;font-size:15px;font-weight:500;transition:background .3s,color .3s,border-color .3s,gap .3s;white-space:nowrap}
+.tamno .uvodna{color:#ffffffbf}
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 26px;border:1px solid var(--tinta);border-radius:99px;text-decoration:none;font-size:15px;font-weight:500;transition:background .3s,color .3s,border-color .3s,gap .3s;background:transparent;white-space:nowrap}
 .dugme:hover{gap:20px}.dugme.puno{background:var(--tinta);color:#fff}.dugme.puno:hover{background:var(--tirkiz2);border-color:var(--tirkiz2)}
-.dugme:not(.puno):hover{background:var(--tinta);color:#fff}
-.tamno .dugme:not(.puno){border-color:#ffffff59;color:#fff}.tamno .dugme:not(.puno):hover{background:#fff;color:var(--tinta)}
-section{position:relative;padding-block:clamp(80px,10vw,140px)}
+.dugme.svijetlo{background:var(--menta);border-color:var(--menta);color:var(--tirkiz)}
+.dugme.obrub-svijetli{border-color:#ffffff59;color:#fff}.dugme.obrub-svijetli:hover{background:#fff;color:var(--tinta)}
+.dugme:not(.puno):not(.svijetlo):not(.obrub-svijetli):hover{background:var(--tinta);color:#fff}
+section{position:relative;padding-block:clamp(80px,10vw,150px)}
 figure{position:relative;overflow:hidden}
 figure img{display:block;width:100%;height:100%;object-fit:cover}
-.paralaksa img{height:118%;margin-top:-9%}
+/* paralaksa: slika je viša od okvira i klizi */
+.paralaksa img{height:120%;margin-top:-10%}
 .js [data-zavjesa] img{scale:1.12;transition:scale 1.8s var(--ease)}
 .js [data-zavjesa].vidi img{scale:1}
-.tamno{background:var(--tirkiz);color:#fff;border-radius:44px;margin-inline:12px}
 
 header{position:fixed;inset:14px 0 auto;z-index:30;margin-top:34px;transition:margin .3s}
 header.spusteno{margin-top:0}
-header .omot{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:62px;padding:0 9px 0 26px;border-radius:99px;background:#fffdf8cc;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 #fff inset,0 8px 30px #14201f14}
+header .omot{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:62px;padding:0 9px 0 26px;border-radius:99px;background:#ffffffc2;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 #fff inset,0 8px 30px #0a3b3d14}
 header .ime{font:600 19px/1.15 Inter,sans-serif;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header nav{display:flex;align-items:center;gap:28px;font-size:14.5px;font-weight:500}header nav a{text-decoration:none;color:#141a1acc;transition:color .2s}header nav a:hover{color:var(--tirkiz2)}
+header nav{display:flex;align-items:center;gap:28px;font-size:14.5px;font-weight:500}header nav a{text-decoration:none;color:#0d1b1ccc;transition:color .2s}header nav a:hover{color:var(--tirkiz2)}
 header nav .tel{color:var(--tinta)}
 header nav .dugme{min-height:44px;padding:0 20px;font-size:14px;color:#fff}
 
-/* 1 · vrh */
-.vrh{padding:calc(34px + 120px) 0 clamp(40px,6vw,80px)}
-.vrh .omot:not(.crte-omot){display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,6vw,90px);align-items:center}
-.vrh h1{font-size:clamp(46px,min(6.4vw,11vh),104px);line-height:.98;letter-spacing:-.05em;margin-bottom:28px}
-.vrh h1 em{display:block;color:var(--tirkiz2)}
-.vrh .uvodna{font-size:19px;margin-bottom:32px}
-.vrh .akcije{display:flex;flex-wrap:wrap;gap:12px}
-.vrh .portret{position:relative;justify-self:end;width:min(100%,460px)}
-.vrh .portret figure{aspect-ratio:4/5;border-radius:999px 999px 34px 34px;background:var(--pijesak)}
-.vrh .portret figure img{object-position:50% 18%;height:112%;margin-top:-6%}
-.vrh .bilj{position:absolute;left:-46px;bottom:36px;max-width:250px;padding:18px 20px;border-radius:22px;background:#fff;box-shadow:0 24px 60px #14201f1f;font-size:14px;line-height:1.45}
-.vrh .bilj b{display:block;font:italic 400 24px/1.1 Instrument,Georgia,serif;margin-bottom:6px}
-.vrh .crte{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,6vw,80px);padding-top:26px;border-top:1px solid var(--linija);list-style:none}
-.vrh .crte li{font-size:15px;color:var(--sivo)}.vrh .crte b{display:block;color:var(--tinta);font-size:17px;font-weight:500;letter-spacing:-.02em;margin-bottom:4px}
-@keyframes gore{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
-.vrh .tekst>*{animation:gore 1s var(--ease) both}.vrh .tekst>*:nth-child(2){animation-delay:.12s}.vrh .tekst>*:nth-child(3){animation-delay:.22s}.vrh .tekst>*:nth-child(4){animation-delay:.32s}
-.vrh .portret{animation:gore 1.2s .15s var(--ease) both}
+.vrh{padding:calc(34px + 112px) 0 clamp(24px,4vw,48px)}
+.vrh h1{font-size:clamp(42px,min(7vw,13vh),118px);line-height:.96;letter-spacing:-.05em;margin-bottom:clamp(22px,3vw,40px)}
+.vrh h1 span{display:block;overflow:hidden;padding-bottom:.07em;text-wrap:wrap}
+.vrh h1 span i{display:block;font-style:inherit;animation:dizanje 1.2s var(--ease) both}
+.vrh h1 span:nth-child(2) i{animation-delay:.12s;padding-left:clamp(0px,9vw,150px)}
+@keyframes dizanje{from{translate:0 110%}}
+@keyframes ulaz{from{opacity:0;translate:0 18px}}
+.vrh .red{display:grid;grid-template-columns:minmax(300px,.8fr) 1.6fr;gap:clamp(24px,4vw,60px);align-items:end}
+.vrh .uvodna{font-size:18.5px;margin-bottom:28px;animation:ulaz .9s .35s both}
+.vrh .akcije{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px;animation:ulaz .9s .5s both}
+.vrh ol{display:grid;gap:8px;list-style:none;animation:ulaz .9s .65s both}
+.vrh ol a{display:flex;gap:14px;align-items:center;padding:14px 4px;border-top:1px solid var(--linija);text-decoration:none;font-size:15px;font-weight:500;transition:color .3s,padding .3s}
+.vrh ol a:hover{color:var(--tirkiz2);padding-left:10px}
+.vrh ol a::after{content:"↓";margin-left:auto;color:var(--sivo)}
+.vrh ol b{font-size:12px;color:var(--sivo);font-weight:500;width:22px}
+.vrh .slika{position:relative;aspect-ratio:16/9.4;border-radius:40px;overflow:hidden;box-shadow:0 30px 80px #0a3b3d2e;animation:otvori 1.4s .2s var(--ease) both}
+@keyframes otvori{from{clip-path:inset(18% 0 0 0 round 40px);opacity:.3}}
+.vrh .slika>img{position:absolute;inset:-8% 0 auto;width:100%;height:116%;object-fit:cover;object-position:50% 28%}
+.vrh .oznaka{position:absolute;left:18px;bottom:18px;max-width:300px;padding:14px 18px;border-radius:20px;background:#ffffffe0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:14px;line-height:1.45;animation:ulaz 1s 1s both}
+.vrh .oznaka b{display:block;font-size:15px;margin-bottom:2px}
 
-/* 2 · pismo */
-.pismo .omot{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(30px,6vw,100px);align-items:center}
-.pismo figure{aspect-ratio:4/5;border-radius:30px;max-height:640px}
-.pismo h2{font-size:clamp(34px,4.4vw,60px);margin-bottom:34px}
-.pismo .tijelo{max-width:62ch;font-size:19px;line-height:1.7}
-.pismo .tijelo p+p{margin-top:18px}
-.pismo .tijelo p:first-child::first-letter{float:left;font:italic 400 5.2em/.78 Instrument,Georgia,serif;margin:.06em .12em 0 0;color:var(--tirkiz2)}
-.pismo .potpis{display:block;margin-top:34px;font-size:clamp(34px,4vw,54px);line-height:1;color:var(--tirkiz2)}
-.pismo .potpis+small{display:block;margin-top:8px;color:var(--sivo);font-size:14px}
+.traka{overflow:hidden;padding:clamp(20px,3vw,40px) 0;white-space:nowrap;user-select:none}
+.traka div{display:inline-block;font:500 clamp(54px,9vw,140px)/1 Inter,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.2px #0d1b1c2e;will-change:transform}
+.traka em{color:var(--tirkiz2);-webkit-text-stroke:0}
 
-/* 3 · brige */
-.brige .glava{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:34px}
-.brige .izbor{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
-.brige input{position:absolute;opacity:0;pointer-events:none}
-.brige label{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;border:1px solid var(--linija);background:#fff;cursor:pointer;font-weight:500;transition:background .3s,color .3s,border-color .3s}
-.brige label:hover{border-color:var(--tinta)}
-.brige input:focus-visible+label{outline:3px solid var(--tirkiz2);outline-offset:3px}
-.brige:has(#b1:checked) [for=b1],.brige:has(#b2:checked) [for=b2],.brige:has(#b3:checked) [for=b3],.brige:has(#b4:checked) [for=b4]{background:var(--tinta);border-color:var(--tinta);color:#fff}
-.brige .panel{display:none;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(18px,3vw,26px);border-radius:34px;background:#fff}
-.brige:has(#b1:checked) .p1,.brige:has(#b2:checked) .p2,.brige:has(#b3:checked) .p3,.brige:has(#b4:checked) .p4{display:grid;animation:gore .6s var(--ease) both}
-.brige .panel>div{padding:clamp(8px,2vw,24px)}
-.brige blockquote{font-size:clamp(24px,2.6vw,36px);line-height:1.18;letter-spacing:-.03em;margin-bottom:18px}
-.brige .panel p{color:var(--sivo);max-width:48ch}
-.brige .panel ul{list-style:none;display:grid;gap:8px;margin-top:18px}.brige .panel li::before{content:"✓";margin-right:12px;color:var(--tirkiz2)}
-.brige figure{aspect-ratio:4/3;border-radius:24px}
+.izjava{padding-top:clamp(40px,6vw,80px)}
+.izjava .recenica{font:500 clamp(28px,4.2vw,62px)/1.16 Inter,sans-serif;letter-spacing:-.035em;max-width:24ch}
+.izjava .recenica span{opacity:.16;transition:opacity .45s}.izjava .recenica span.upaljena{opacity:1}
+.izjava .dole{display:grid;grid-template-columns:5fr 4fr;gap:clamp(28px,6vw,100px);align-items:end;margin-top:clamp(48px,7vw,100px)}
+.izjava figure{aspect-ratio:5/4;border-radius:var(--r)}
+.izjava .dole p{font-size:19px;color:var(--sivo);max-width:42ch}
 
-/* 4 · prva posjeta */
-.posjeta{background:var(--pijesak);border-radius:44px;margin-inline:12px}
-.posjeta .glava{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:46px}
-.posjeta ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;padding-top:66px}
-.posjeta ol::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:var(--linija)}
-.posjeta ol::after{content:"";position:absolute;left:0;top:21px;height:2px;width:0;background:var(--tirkiz2);transition:width 2.2s var(--ease)}
-.posjeta ol.vidi::after,.no-js .posjeta ol::after{width:100%}
-.js .posjeta ol[data-otkrij]{opacity:1;transform:none}
-.posjeta li{position:relative;display:flex;flex-direction:column}
-.posjeta .min{position:absolute;top:-66px;left:0;z-index:1;display:grid;place-items:center;min-width:44px;height:44px;padding:0 14px;border-radius:99px;background:var(--tinta);color:#fff;font-size:13px;font-weight:600;margin-bottom:22px}
-.posjeta li{padding:26px 24px 28px;border-radius:24px;background:#fffdf8;margin-top:0}
-.posjeta .vel{display:block;font:italic 400 clamp(64px,6vw,96px)/.9 Instrument,Georgia,serif;color:var(--tirkiz2);letter-spacing:-.03em;margin-bottom:18px}
-.posjeta .vel i{font-style:normal;color:#11535666}
-.posjeta li{transition:transform .45s var(--ease)}.posjeta li:hover{transform:translateY(-4px)}
-.posjeta h3{font-size:22px;margin-bottom:8px}
-.posjeta li p{color:var(--sivo);font-size:15px}
+.vrata .glava{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;margin-bottom:48px}
+.vrata ul{display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-template-rows:minmax(300px,1fr) minmax(300px,1fr);gap:16px;list-style:none}
+.vrata li{min-height:300px}
+.vrata li:nth-child(1){grid-row:span 2}.vrata li:nth-child(2){grid-column:span 2}
+.vrata a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-height:inherit;padding:28px;border-radius:var(--r);overflow:hidden;text-decoration:none;isolation:isolate;background:var(--bijela);color:#fff;transition:transform .5s var(--ease),box-shadow .5s}
+.vrata a:hover{transform:translateY(-5px);box-shadow:0 24px 50px #0a3b3d24}
+.vrata img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:scale 1s var(--ease)}
+.vrata a:hover img{scale:1.05}
+.vrata .tamna{background:radial-gradient(120% 90% at 70% 20%,var(--tirkiz2),var(--tirkiz) 70%)}
+.vrata .tamna img{object-fit:contain;object-position:50% 36%;padding:8% 8% 34%}
+.vrata li:nth-child(4) img{box-sizing:border-box;height:74%;padding:52px 16px 0;object-fit:contain;object-position:50% 60%}
+.vrata a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 42%,#0d1b1cb3)}
+.vrata .svijetla img{object-position:50% 30%}
+.vrata .svijetla::after{background:linear-gradient(transparent 52%,#0a3b3dd9)}
+.vrata .tamna::after{background:linear-gradient(transparent 55%,#0a3b3dd9)}
+.vrata h3{font-size:clamp(28px,3vw,40px);margin-bottom:6px}
+.vrata p{font-size:15px;opacity:.92;max-width:30ch}
+.vrata .dalje{position:absolute;top:22px;right:22px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--tinta);font-size:18px;transition:rotate .4s,background .3s}
+.vrata a:hover .dalje{rotate:-45deg;background:var(--menta)}
 
-/* 5 · problemi */
-.problemi .glava{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
-.problemi ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.problemi a{display:grid;grid-template-columns:1fr 1.05fr;align-items:stretch;min-height:280px;border-radius:var(--r);overflow:hidden;background:#fff;text-decoration:none;transition:transform .45s var(--ease),box-shadow .45s}
-.problemi a:hover{transform:translateY(-5px);box-shadow:0 24px 50px #14201f1f}
-.problemi figure{background:#ecebf0}
-.problemi a:hover img{scale:1.05}.problemi img{transition:scale 1s var(--ease)}
-.problemi .tekst{display:flex;flex-direction:column;gap:10px;padding:clamp(22px,3vw,32px)}
-.problemi h3{font-size:clamp(26px,2.4vw,34px)}
-.problemi .tekst p{color:var(--sivo);font-size:15.5px}
-.problemi .dalje{margin-top:auto;display:inline-flex;align-items:center;gap:10px;font-weight:500;font-size:15px;color:var(--tirkiz2)}
-.problemi a:hover .dalje{gap:16px}.problemi .dalje{transition:gap .3s}
+.tamno{background:var(--tirkiz);color:#fff;border-radius:44px;margin-inline:12px}
+.plan .glava{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:46px}
+.pp{aspect-ratio:16/10;background:radial-gradient(110% 90% at 60% 20%,var(--tirkiz2),#082d2f 78%);border-radius:var(--r);box-shadow:0 30px 80px #0006}
+.pp img{box-sizing:border-box;object-fit:contain;padding:5% 4%}
+.plan .napomena{text-align:center;margin-top:16px;font-size:13px;color:#ffffffa6}
+.plan .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.plan .tri div{position:relative;padding:28px 26px 30px;border-radius:24px;background:#ffffff0f;border:1px solid #ffffff1f}
+.plan .tri b{display:block;font:500 13px Inter;color:var(--menta);margin-bottom:34px}
+.plan .tri h3{font-size:28px;margin-bottom:8px}.plan .tri p{color:#ffffffc2;font-size:15px}
 
-/* 6 · prostor */
-.prostor .omot{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
-.prostor .mozaik{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:min(78svh,640px)}
-.prostor .mozaik figure{border-radius:24px}
-.prostor .mozaik figure:first-child{grid-row:span 2}
-.prostor .mozaik figure:nth-child(n+4){display:none}
-.prostor h2{font-size:clamp(34px,4vw,56px);margin-bottom:24px}
-.prostor p{color:var(--sivo);margin-bottom:14px}
+.implant{padding-block:0;margin-top:12px}
+.implant .drzac{padding-block:clamp(72px,10vw,140px)}
+.implant .omot.par{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,80px);align-items:center}
+.implant h2{font-size:clamp(34px,4.4vw,62px);margin-bottom:28px}
+.implant ol{list-style:none;display:grid;gap:8px;counter-reset:k}
+.implant li{padding:16px 20px;border-radius:20px;background:#ffffff0d;border:1px solid #ffffff17;transition:background .4s,opacity .4s,border-color .4s}
+.implant li b{font:500 12px Inter;color:var(--menta)}
+.implant li h3{font-size:22px;margin:3px 0 6px}
+.implant li p{color:#ffffffc2;font-size:15px;max-width:52ch}
+.implant li dl{display:flex;gap:26px;margin-top:10px;font-size:13px}.implant li dt{color:#ffffff8c}.implant li dd{font-weight:500}
+.implant .slika{position:relative;aspect-ratio:1;border-radius:36px;background:radial-gradient(110% 90% at 60% 18%,var(--tirkiz2),#082d2f 78%);overflow:hidden;box-shadow:0 30px 80px #0007}
+.implant .slika{container-type:size}
+.implant .kadar{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+.implant .kadar img,.implant .kadar canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.implant canvas{display:none}
+.implant .brojac{position:absolute;left:22px;right:22px;top:20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#ffffffc2;z-index:2}
+.implant .brojac b{font-weight:500;color:#fff}
+.implant .tok{position:absolute;left:22px;right:22px;bottom:20px;height:3px;border-radius:3px;background:#ffffff26;overflow:hidden;z-index:2}
+.implant .tok i{position:absolute;inset:0;background:var(--menta);transform-origin:left;transform:scaleX(var(--p,1))}
+.implant .oznaka-3d{position:absolute;left:var(--x);top:var(--y);z-index:2;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:99px;background:#ffffffe8;color:var(--tinta);font-size:12.5px;font-weight:500;white-space:nowrap;translate:12px -50%;opacity:0;transition:opacity .35s,translate .35s;pointer-events:none}
+.implant .oznaka-3d::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tirkiz2);box-shadow:0 0 0 4px #bdecd9}
+.implant .oznaka-3d.vidljiva{opacity:1;translate:12px -50%}
+.implant .fusnota{margin-top:18px;font-size:13px;color:#ffffff8c}
+.implant.ima-platno{height:640vh}
+.implant.ima-platno .drzac{position:sticky;top:0;height:100svh;padding:86px 0 18px;display:flex;align-items:center}
+.implant.ima-platno canvas{display:block}.implant.ima-platno .kadar>img{display:none}
+.implant.ima-platno .slika{aspect-ratio:auto;height:min(76svh,720px)}
+.implant.ima-platno h2{font-size:clamp(30px,3.2vw,46px);margin-bottom:16px}
+.implant.ima-platno .kapa{margin-bottom:12px}
+.implant.ima-platno li{opacity:.42;padding:11px 18px}
+.implant.ima-platno li.prosao{opacity:.62}
+.implant.ima-platno li p,.implant.ima-platno li dl{display:none}
+.implant.ima-platno li.aktivan{opacity:1;background:#ffffff1c;border-color:#ffffff40;padding:16px 20px}
+.implant.ima-platno li.aktivan p{display:block}.implant.ima-platno li.aktivan dl{display:flex}
+.implant.ima-platno li h3{font-size:19px;margin-bottom:0}.implant.ima-platno li.aktivan h3{font-size:22px;margin-bottom:6px}
+.implant.ima-platno .fusnota{margin-top:12px}
+.put .slika{aspect-ratio:4/5;background:#e9e9ee;justify-self:center;width:min(100%,560px)}
+.put .kadar{inset:0;left:0;top:0;translate:none;width:100%;height:100%}
+.put .kadar img,.put .kadar canvas{object-fit:cover}
+.put .brojac{color:#0d1b1cb3}.put .brojac b{color:var(--tinta)}
+.put .tok{background:#0d1b1c1f}.put .tok i{background:var(--tirkiz2)}
+.put.ima-platno .slika{aspect-ratio:4/5;height:min(80svh,740px);width:auto}
+.tok-orto .omot.par{grid-template-columns:.85fr 1.4fr}
+.tok-orto .slika{aspect-ratio:16/10;background:#ecebf0}
+.tok-orto .brojac{color:#0d1b1cb3}.tok-orto .brojac b{color:var(--tinta)}
+.tok-orto .tok{background:#0d1b1c1f}.tok-orto .tok i{background:var(--tirkiz2)}
+.tok-orto .kadar{inset:0;left:0;top:0;translate:none;width:100%;height:100%}
+.tok-orto.ima-platno{height:560vh}
+.tok-orto.ima-platno .slika{aspect-ratio:16/10;height:auto;width:100%;align-self:center}
+.implant:not(.ima-platno) .brojac,.implant:not(.ima-platno) .tok,.implant:not(.ima-platno) .oznaka-3d{display:none}
 
-/* 7 · moj put */
-.put .omot{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(28px,6vw,90px);align-items:start}
-.put h2{font-size:clamp(34px,4.4vw,60px)}
-.put ol{list-style:none}
-.put li{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:24px 0;border-top:1px solid #ffffff26}
-.put li:last-child{border-bottom:1px solid #ffffff26}
-.put li em{font:italic 400 30px/1 Instrument,Georgia,serif;color:var(--menta)}
-.put h3{font-size:22px;margin-bottom:4px}.put li p{color:#ffffffb8;font-size:15px}
-.primjer{display:inline-block;padding:2px 8px;border-radius:99px;background:#14201f12;color:var(--sivo);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
-.tamno .primjer{background:#ffffff1f;color:#ffffffc7}
+.poredjenje .glava{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.poredjenje figure{aspect-ratio:16/6.4;border-radius:var(--r);margin-bottom:16px}
+.poredjenje .kartice{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.poredjenje article{position:relative;padding:30px 28px;border-radius:var(--r);background:#fff;transition:transform .4s var(--ease),box-shadow .4s}
+.poredjenje article:hover{transform:translateY(-4px);box-shadow:0 20px 44px #0a3b3d1a}
+.poredjenje article.istaknuto{background:var(--tirkiz);color:#fff}
+.poredjenje h3{font-size:34px;margin-bottom:22px}
+.poredjenje dl{display:grid;gap:14px}
+.poredjenje dl div{padding-top:14px;border-top:1px solid var(--linija)}
+.poredjenje .istaknuto dl div{border-color:#ffffff26}
+.poredjenje dt{font-size:12px;font-weight:500;color:var(--sivo);margin-bottom:2px}.poredjenje .istaknuto dt{color:#ffffff99}
+.poredjenje dd{font-size:17px;font-weight:500;letter-spacing:-.01em}
+.poredjenje .savjet{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:40px}
+.poredjenje .savjet p{font:500 clamp(22px,2.6vw,34px)/1.2 Inter;letter-spacing:-.03em;max-width:32ch}
 
-/* 8 · utisci */
-.utisci blockquote.veliki{font-size:clamp(32px,4.6vw,66px);line-height:1.08;letter-spacing:-.045em;max-width:20ch;margin:10px 0 26px}
-.utisci blockquote.veliki::before{content:"“";display:block;font:400 1.6em/.6 Instrument,Georgia,serif;color:var(--tirkiz2);margin-bottom:12px}
-.utisci .ko{color:var(--sivo);margin-bottom:46px}
-.utisci .dva{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.utisci .dva div{padding:28px;border-radius:26px;background:#fff}
-.utisci .dva blockquote{font-size:19px;line-height:1.45;margin-bottom:14px}
-.utisci .dva p{color:var(--sivo);font-size:14px}
-.utisci .niz{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.utisci .niz>div{padding:28px;border-radius:26px;background:#fff}.utisci .niz blockquote{font-size:19px;line-height:1.45;margin-bottom:14px}.utisci .niz p{color:var(--sivo);font-size:14px}
+.koraci .omot{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,100px);align-items:start}
+.koraci .lijevo{position:sticky;top:110px}
+.koraci h2{margin-bottom:30px}
+.koraci .slike{position:relative;aspect-ratio:4/4.4;border-radius:32px;overflow:hidden;background:#fff}
+.koraci .slike img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.06;transition:opacity .7s,scale 1.4s var(--ease)}
+.koraci .slike img.aktivna,.koraci .slike img:first-child{opacity:1;scale:1}
+.js .koraci .slike img:first-child:not(.aktivna){opacity:0}
+.koraci ol{list-style:none;padding-top:clamp(0px,8vw,120px)}
+.koraci li{display:grid;grid-template-columns:62px 1fr;gap:10px 18px;padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--linija);transition:opacity .5s}
+.js .koraci li{opacity:.38}.js .koraci li.aktivan{opacity:1}
+.koraci li b{font:500 14px Inter;color:var(--sivo);padding-top:8px}
+.koraci li h3{font-size:clamp(28px,3.4vw,46px)}
+.koraci li p{grid-column:2;color:var(--sivo);max-width:44ch}
+.koraci li figure{display:none}
 
-/* 9 · cijene */
-.cijene .omot{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,6vw,90px);align-items:start}
-.cijene .lijevo{position:sticky;top:120px}
-.cijene h2{font-size:clamp(34px,4.4vw,60px);margin-bottom:22px}
-.cijene .lijevo p{color:var(--sivo);max-width:40ch;margin-bottom:28px}
-.cijene ul{list-style:none;border-top:1px solid var(--linija)}
-.cijene li{display:grid;grid-template-columns:72px 1fr auto;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--linija)}
-.cijene li img{width:72px;height:56px;border-radius:14px;object-fit:cover}
-.cijene h3{font-size:clamp(19px,1.8vw,23px)}.cijene small{display:block;color:var(--sivo);font-size:14.5px;margin-top:3px}
-.cijene .iznos{font-size:19px;font-weight:500;white-space:nowrap}
-.cijene .napomena{margin-top:18px;font-size:14px;color:var(--sivo)}
+.doktor .omot{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,6vw,96px);align-items:center}
+.doktor figure{aspect-ratio:4/5;border-radius:40px}
+.doktor h2{font-size:clamp(34px,4.4vw,62px);margin-bottom:20px}
+.doktor .tekst>p{color:var(--sivo);font-size:18px;max-width:46ch;margin-bottom:30px}
+.doktor ul{list-style:none;display:grid;gap:10px}
+.doktor li{display:flex;gap:18px;align-items:center;padding:18px 20px;border-radius:20px;background:#fff}
+.doktor li b{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--menta);color:var(--tirkiz);font-size:13px}
+.doktor li span{font-size:15.5px}
 
-/* 10 · pitanja */
-.pitanja .omot{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(28px,6vw,100px);align-items:start}
-.pitanja .lijevo{position:sticky;top:120px}
-.pitanja h2{font-size:clamp(34px,4.4vw,60px)}
+.prostor{padding-top:0}
+.prostor .glava{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}
+.prostor .niz{display:flex;gap:14px;overflow-x:auto;padding:0 max(24px,calc((100% - 1240px)/2));scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab}
+.prostor .niz::-webkit-scrollbar{display:none}
+.prostor figure{flex:none;width:clamp(240px,30vw,400px);aspect-ratio:3/3.7;border-radius:var(--r);scroll-snap-align:start}
+.prostor figure img{transition:scale .8s var(--ease)}.prostor figure:hover img{scale:1.05}
+
+.izvana .omot{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.izvana figure{aspect-ratio:4/5;border-radius:40px}
+.izvana h2{font-size:clamp(34px,4.4vw,62px);margin-bottom:30px}
+.izvana ol{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none}
+.izvana li{padding:22px;border-radius:22px;background:#fff}
+.izvana li b{display:inline-block;margin-bottom:22px;padding:5px 12px;border-radius:99px;background:var(--menta);color:var(--tirkiz);font-size:12px;font-weight:600}
+.izvana li h3{font-size:22px;margin-bottom:6px}.izvana li p{font-size:14.5px;color:var(--sivo)}
+
+.ulaganje.tamno{padding-block:clamp(80px,9vw,130px)}
+.ulaganje .faze{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:40px 0 64px}
+.ulaganje .faze div{padding:26px;border-radius:24px;background:#ffffff0f;border:1px solid #ffffff1f}
+.ulaganje .faze b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--menta);color:var(--tirkiz);font-size:12px;margin-bottom:34px}
+.ulaganje .faze h3{font-size:26px;margin-bottom:6px}.ulaganje .faze p{color:#ffffffbf;font-size:15px}
+.ulaganje .usluge{list-style:none;display:grid;gap:10px}
+.ulaganje .usluge a{display:grid;grid-template-columns:96px 1fr auto;gap:22px;align-items:center;padding:12px 26px 12px 12px;border-radius:24px;background:#fff;color:var(--tinta);text-decoration:none;transition:transform .35s var(--ease),box-shadow .35s}
+.ulaganje .usluge a:hover{transform:translateX(6px);box-shadow:0 14px 36px #0004}
+.ulaganje .usluge img{width:96px;height:76px;border-radius:14px;object-fit:cover}
+.ulaganje .usluge h3{font-size:22px;margin-bottom:2px}.ulaganje .usluge small{color:var(--sivo);font-size:14px}
+.ulaganje .cijena{font:500 18px Inter;letter-spacing:-.02em}
+
+.utisci .naslov,.recenzije .naslov{margin-bottom:36px}
+.gomila{position:relative}
+.gomila article{position:sticky;top:calc(104px + var(--n,0)*26px);display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(20px,5vw,70px);align-items:center;min-height:min(62svh,520px);padding:14px;border-radius:40px;background:#fff;margin-bottom:clamp(24px,6vh,60px);box-shadow:0 -18px 50px #0a3b3d14,0 1px 0 #0d1b1c0f}
+.gomila article:nth-child(1){--n:0}.gomila article:nth-child(2){--n:1;background:var(--menta)}.gomila article:nth-child(3){--n:2;background:var(--tirkiz);color:#fff}.gomila article:nth-child(4){--n:3}.gomila article:nth-child(5){--n:4;background:var(--menta)}.gomila article:nth-child(6){--n:5;background:var(--tirkiz);color:#fff}
+.gomila article:nth-child(2) p,.gomila article:nth-child(5) p{color:#0a3b3dbf}.gomila article:nth-child(3) p,.gomila article:nth-child(6) p{color:#ffffffb3}
+.gomila figure{position:relative;overflow:hidden;width:100%;height:100%;min-height:300px;border-radius:28px}
+.gomila figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gomila article>div{min-width:0}
+.gomila blockquote{font:500 clamp(24px,3vw,40px)/1.18 Inter;letter-spacing:-.03em;margin-bottom:16px;text-wrap:balance}
+.gomila p{color:var(--sivo);font-size:15px}.gomila article>div{padding:20px 30px 20px 0}
+.gomila.bez-slika article{grid-template-columns:1fr;min-height:min(46svh,360px);padding:clamp(28px,4vw,56px)}
+.gomila.bez-slika blockquote{max-width:30ch}
+.gomila.bez-slika blockquote::before{content:"“";display:block;font:400 clamp(64px,8vw,110px)/.6 Instrument,Georgia,serif;margin-bottom:18px;opacity:.55}
+.gomila.bez-slika article>div{padding:0}
+
+.proteze .glava{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:36px}
+.proteze .cetiri{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1200px){.proteze .cetiri{grid-template-columns:1fr 1fr}}
+.proteze article{display:flex;flex-direction:column;border-radius:var(--r);background:#fff;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s}
+.proteze article:hover{transform:translateY(-5px);box-shadow:0 24px 50px #0a3b3d1f}
+.proteze .slika3d{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--tirkiz)}
+.proteze .slika3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 1.2s var(--ease)}
+.proteze article:hover .slika3d img{scale:1.06}
+.proteze .slika3d b{position:absolute;left:16px;top:16px;display:grid;place-items:center;min-width:38px;height:38px;padding:0 12px;border-radius:99px;background:#fff;font-size:13px;font-weight:600}
+.proteze .tekst{padding:26px 26px 30px;display:flex;flex-direction:column;gap:14px;flex:1}
+.proteze h3{font-size:26px}
+.proteze .tekst>p{color:var(--sivo);font-size:15.5px}
+.proteze dl{display:grid;margin-top:auto}
+.proteze dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--linija);font-size:14px}
+.proteze dt{color:var(--sivo);white-space:nowrap}.proteze dd{font-weight:500;text-align:right}
+.proteze .fusnota{margin-top:20px;font-size:13px;color:var(--sivo)}
+
+.pitanja .par{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(28px,6vw,100px);align-items:start}
+.pitanja .lijevo{position:sticky;top:110px}
 .pitanja .lijevo p{color:var(--sivo);max-width:34ch;margin-top:20px}
-.pitanja details{padding:0 26px;border-radius:22px;background:#fff;margin-bottom:10px}
-.pitanja details[open]{padding-bottom:22px}
-.pitanja summary{cursor:pointer;font-size:18px;font-weight:500;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:18px;align-items:center;min-height:78px}
+.pitanja details{padding:22px 26px;border-radius:22px;background:#fff;margin-bottom:10px}
+.pitanja summary{cursor:pointer;font-size:18px;font-weight:500;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:18px;align-items:center;min-height:34px}
 .pitanja summary::-webkit-details-marker{display:none}
 .pitanja summary::after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pap);font-size:20px;transition:rotate .3s,background .3s}
 .pitanja details[open] summary::after{rotate:45deg;background:var(--menta)}
 .pitanja details p{margin-top:14px;color:var(--sivo);max-width:56ch}
 
-/* 11 + 12 · dolazak i zakazivanje */
-.dolazak{padding-top:0}
-.dolazak .okvir{padding:clamp(28px,5vw,70px)}
-.dolazak .par{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
-.dolazak h2{font-size:clamp(36px,5vw,70px);margin-bottom:26px}
-.dolazak .uvod{color:#ffffffc7;max-width:42ch;margin-bottom:30px}
-.dolazak dl div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:16px 0;border-top:1px solid #ffffff26}
-.dolazak dt{font-size:13px;color:#ffffffa6;padding-top:2px}
-.dolazak dd{font-size:18px;font-weight:500;letter-spacing:-.02em}
-.dolazak dd a{display:inline-block;padding:8px 0;margin-block:-8px;color:#fff;text-decoration:none;border-bottom:1px solid #ffffff59}
-.dolazak .hitno{margin-top:24px;padding:18px 20px;border-radius:20px;background:#ffffff14;font-size:15px;color:#ffffffd1}
-.dolazak .hitno b{color:#fff}
-.dolazak .kutija{padding:clamp(20px,3vw,34px);border-radius:30px;background:#fff;color:var(--tinta)}
-.dolazak .kutija h3{font-size:24px;margin-bottom:6px}.dolazak .kutija>p{color:var(--sivo);font-size:15px;margin-bottom:18px}
+.konsultacija{padding-top:0}
+.konsultacija .okvir{padding:clamp(28px,5vw,70px)}
+.konsultacija .par{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
+.konsultacija h2{font-size:clamp(36px,5vw,72px);margin-bottom:28px}
+.konsultacija figure{aspect-ratio:16/10;border-radius:26px;margin-bottom:26px}
+.konsultacija ul{list-style:none;display:grid;gap:8px;color:#ffffffd1}.konsultacija ul li::before{content:"✓";margin-right:12px;color:var(--menta)}
+.konsultacija .kutija{padding:clamp(20px,3vw,34px);border-radius:30px;background:#fff;color:var(--tinta)}
 
-.dno{padding:clamp(40px,6vw,80px) 0 40px;text-align:center}
-.dno .ime{display:block;font:500 clamp(36px,8vw,116px)/1 Inter;letter-spacing:-.05em;margin-bottom:10px}
-.dno .potpis{display:block;font-size:clamp(22px,2.4vw,30px);color:var(--tirkiz2);margin-bottom:26px}
+.kontakt .omot{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,90px);align-items:start}
+.kontakt h2{font-size:clamp(34px,4.4vw,62px)}
+.kontakt dl{display:grid;gap:0}
+.kontakt dl div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--linija)}
+.kontakt dt{font-size:13px;color:var(--sivo);padding-top:2px}
+.kontakt dd{font-size:18px;font-weight:500;letter-spacing:-.02em}
+.kontakt dd a{text-decoration:none;border-bottom:1px solid var(--linija);transition:border-color .2s}.kontakt dd a:hover{border-color:var(--tinta)}
+.kontakt .napomena{margin-top:22px;padding:18px 20px;border-radius:20px;background:#fff;font-size:15px;color:var(--sivo)}
+.kontakt .napomena b{color:var(--tinta)}
+
+.dno{padding:clamp(40px,6vw,80px) 0 40px;text-align:center;border-top:1px solid var(--linija)}
+.dno .ime{display:block;font:500 clamp(36px,8vw,120px)/1 Inter;letter-spacing:-.05em;margin-bottom:26px}
 .dno .akcije{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .dno nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin-top:30px;font-size:14px}.dno nav a{color:var(--sivo);text-decoration:none}.dno nav a:hover{color:var(--tinta)}
 
 @media (max-width:1100px){header nav a:not(.dugme):not(.tel){display:none}}
 @media (max-width:960px){
-  header{inset:10px 0 auto;margin-top:30px}header .omot{min-height:56px;padding-left:20px}header nav .tel{display:none}
-  .vrh{padding-top:calc(30px + 96px)}
-  .vrh .omot:not(.crte-omot),.pismo .omot,.brige .glava,.brige .panel,.problemi .glava,.prostor .omot,.put .omot,.cijene .omot,.pitanja .omot,.dolazak .par{grid-template-columns:1fr}
-  .vrh .portret{justify-self:center;width:min(100%,360px);margin-top:8px}
-  .vrh .bilj{left:12px;bottom:14px;max-width:220px}
-  .vrh .crte{grid-template-columns:1fr;gap:14px}
-  .pismo figure{position:relative;top:auto;aspect-ratio:16/11}
-  .pismo .tijelo{font-size:17.5px}
-  .brige .izbor{display:grid;grid-template-columns:1fr 1fr}.brige label{justify-content:center;padding:0 12px}
-  .brige figure{order:-1}
-  .posjeta .glava{grid-template-columns:1fr;gap:16px}.posjeta{border-radius:30px;margin-inline:8px}
-  .posjeta ol{grid-template-columns:1fr;gap:16px;padding-top:0}.posjeta ol::before,.posjeta ol::after{left:21px;right:auto;top:0;bottom:0;width:2px;height:auto}
-  .posjeta ol::after{height:0;transition:height 2.2s var(--ease)}.posjeta ol.vidi::after{width:2px;height:100%}
-  .posjeta li{margin-left:76px}.posjeta .min{top:24px;left:-76px;font-size:12px;padding:0 10px}.posjeta .vel{font-size:56px;margin-bottom:10px}
-  .problemi ul{grid-template-columns:1fr}.problemi a{grid-template-columns:1fr;min-height:0}.problemi figure{aspect-ratio:4/3}
-  .prostor .mozaik{height:auto;grid-template-rows:none;grid-template-columns:1fr 1fr}.prostor .mozaik figure{aspect-ratio:1}.prostor .mozaik figure:first-child{grid-row:auto;grid-column:span 2;aspect-ratio:16/10}
-  .put li{grid-template-columns:80px 1fr}
-  .utisci .dva{grid-template-columns:1fr}
-  .cijene .lijevo,.pitanja .lijevo{position:static}
-  .cijene li{grid-template-columns:56px 1fr;gap:14px}.cijene li img{width:56px;height:48px}.cijene .iznos{grid-column:2}
-  .dolazak dl div{grid-template-columns:1fr;gap:2px}
-  .tamno{border-radius:30px;margin-inline:8px}
+  header{inset:10px 0 auto}header .omot{padding:0 7px 0 20px;min-height:56px}header nav .tel{display:none}
+  .vrh{padding-top:calc(34px + 100px)}
+  .vrh h1 span:nth-child(2) i{padding-left:0}
+  .vrh .red,.izjava .dole,.plan .glava,.implant .omot.par,.poredjenje .glava,.doktor .omot,.izvana .omot,.pitanja .par,.konsultacija .par,.utisci article,.vrata .glava,.koraci .omot,.kontakt .omot{grid-template-columns:1fr}
+  .vrh .slika{aspect-ratio:4/3.4;border-radius:28px}
+  .vrh .akcije{margin-bottom:20px}.vrh ol{display:none}
+  .vrata ul{grid-template-columns:1fr;grid-template-rows:none}
+  .vrata li:nth-child(1){grid-row:auto}.vrata li:nth-child(2){grid-column:auto}.vrata li{min-height:300px}
+  .tamno{border-radius:28px;margin-inline:8px}
+  .plan .tri,.poredjenje .kartice,.ulaganje .faze,.izvana ol{grid-template-columns:1fr}
+  .pp{aspect-ratio:4/3}
+  .koraci .lijevo,.pitanja .lijevo{position:static}
+  .koraci .slike{display:none}
+  .js .koraci li{opacity:1}
+  .koraci li{grid-template-columns:1fr}.koraci li p{grid-column:1}
+  .koraci li figure{display:block;aspect-ratio:16/10;border-radius:22px;margin-bottom:8px}
+  .koraci ol{padding-top:0}
+  .implant.ima-platno{height:600vh}
+  .implant.ima-platno .drzac{padding-top:76px}
+  .implant.ima-platno .omot.par{grid-template-columns:1fr;gap:10px;align-content:center}
+  .implant.ima-platno .slika{order:-1;height:min(50svh,100vw);border-radius:24px}
+  .implant.ima-platno h2,.implant.ima-platno .kapa,.implant.ima-platno .fusnota{display:none}
+  .implant.ima-platno li{display:none}
+  .implant.ima-platno li.aktivan{display:block}
+  .implant.ima-platno li.aktivan{padding:12px 16px}
+  .implant.ima-platno li h3{font-size:16px}.implant.ima-platno li.aktivan h3{font-size:19px}
+  .implant.ima-platno li p{font-size:14px}.implant.ima-platno li dl{margin-top:6px}
+  .implant.ima-platno ol{gap:5px}
+  .implant .oznaka-3d{font-size:11px}
+  .put.ima-platno .slika{height:min(54svh,118vw);width:auto;justify-self:center}
+  .tok-orto .omot.par{grid-template-columns:1fr}
+  .tok-orto.ima-platno{height:520vh}
+  .tok-orto.ima-platno .slika{order:-1;height:auto;aspect-ratio:16/10;border-radius:20px}
+  .doktor figure,.izvana figure{aspect-ratio:4/4.4;border-radius:30px}
+  .ulaganje .usluge a{grid-template-columns:72px 1fr;gap:16px}.ulaganje .usluge img{width:72px;height:60px}.ulaganje .cijena{grid-column:2}
+  .gomila article{grid-template-columns:1fr;min-height:0;top:calc(88px + var(--n,0)*16px);border-radius:30px}.gomila article>div{padding:6px 18px 18px}.gomila figure{min-height:0;height:auto;aspect-ratio:16/10}.gomila.bez-slika article{padding:26px 22px}
+  .proteze .glava,.proteze .cetiri{grid-template-columns:1fr}
+  .kontakt dl div{grid-template-columns:1fr;gap:2px}
 }
 @media (max-width:560px){.dugme{min-height:50px;padding:0 22px}.vrh .akcije .dugme{flex:1 1 auto}}
-@media (prefers-reduced-motion:reduce){.vrh .tekst>*,.vrh .portret,.brige .panel{animation:none}.js [data-zavjesa] img{scale:1;transition:none}.posjeta ol::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.gomila article{position:relative;top:auto}.vrh .slika,.vrh h1 span i,.vrh .uvodna,.vrh .akcije,.vrh ol,.vrh .oznaka{animation:none}.js [data-zavjesa] img{scale:1;transition:none}.traka div{transform:none!important}}
 </style>
 <script src="plan.js"></script>
 <header data-zaglavlje><div class="omot">
   <a class="ime" href="#vrh">Dental Studio</a>
-  <nav aria-label="Glavni"><a href="#o-meni">O meni</a><a href="#posjeta">Prva posjeta</a><a href="#cijene">Cijene</a><a href="#pitanja">Pitanja</a><a class="tel" href="#zakazivanje">067 000 000</a><a class="dugme puno" href="#zakazivanje">Zakažite razgovor</a></nav>
+  <nav aria-label="Glavni"><a href="#implanti">Implanti</a><a href="#estetika">Estetika</a><a href="#plan">Prije i poslije</a><a href="#pitanja">Pitanja</a><a class="tel" href="#konsultacija">067 000 000</a><a class="dugme puno" href="#konsultacija">Konsultacija</a></nav>
 </div></header>
 <main id="vrh">
-
-  <section class="vrh"><div class="omot">
-    <div class="tekst">
-      <p class="kapa">Stomatološka ordinacija</p>
-      <h1>Kod mene niste broj. <em>Imate ime.</em></h1>
-      <p class="uvodna">I strah, i pitanja. Na svako odgovaram lično, prije nego što bilo šta radimo.</p>
-      <div class="akcije"><a class="dugme puno" href="#zakazivanje">Zakažite razgovor →</a><a class="dugme" href="#zakazivanje">067 000 000</a></div>
+  <div class="vrh"><div class="omot">
+    <p class="kapa">Estetska stomatologija i implanti</p>
+    <h1><span><i>Osmijeh se <em>planira,</em></i></span><span><i>ne popravlja.</i></span></h1>
+    <div class="red">
+      <div>
+        <p class="uvodna">Prvo vidite kako će izgledati i koliko će trajati. Tek onda počinjemo.</p>
+        <div class="akcije"><a class="dugme puno" href="#konsultacija">Zatražite konsultaciju →</a><a class="dugme" href="#konsultacija">067 000 000</a></div>
+        <ol>
+          <li><a href="#implanti"><b>01</b>Zub koji nedostaje</a></li>
+          <li><a href="#estetika"><b>02</b>Boja i oblik</a></li>
+          <li><a href="#plan"><b>03</b>Plan prije zahvata</a></li>
+        </ol>
+      </div>
+      <div class="slika">
+        <img src="mediji/stomatolog/svjetlo/hero.webp" alt="Nasmijana žena" data-pomak="0.06">
+        <div class="oznaka"><b>Plan prije zahvata</b>Prije prvog zahvata dobijate napisan plan i cijenu.</div>
+      </div>
     </div>
-    <div class="portret">
-      <figure>
-        <img src="mediji/stomatolog/svjetlo/doktorica.webp" alt="Doktorica sa osmijehom u bijelom mantilu" data-pomak="0.05">
-      </figure>
-      <p class="bilj"><b>Od pregleda do kontrole</b>Isti doktor vas prima svaki put.</p>
-    </div>
-  </div>
-  <div class="omot crte-omot"><ul class="crte">
-    <li><b>Razgovor prije stolice</b>Prvo pričamo, pa tek onda pregled.</li>
-    <li><b>Plan i cijena na papiru</b>Znate šta radimo i koliko košta.</li>
-    <li><b>Bez žurbe</b>Termini su dovoljno dugi da stignemo sve.</li>
-  </ul></div></section>
+  </div></div>
 
-  <section class="pismo" id="o-meni"><div class="omot">
-    <figure class="paralaksa" data-zavjesa><img src="mediji/stomatolog/svjetlo/doktorica-b.webp" alt="Doktorica u ordinaciji" loading="lazy" data-pomak="-0.05"></figure>
-    <div>
-      <p class="kapa">Pismo pacijentu</p>
-      <h2 data-otkrij>Zašto radim <em>ovako</em></h2>
-      <div class="tijelo" data-otkrij><p>Prije ordinacije radila sam na mjestima gdje se pacijent zove „sljedeći”. Naučila sam zanat, ali i to da ljudi ne izbjegavaju zubara zbog bola, nego zbog osjećaja da ih niko ne sluša.</p><p>Zato kod mene prvo razgovaramo. Pregled je spor, objašnjenje je jasno, a cijenu znate prije nego što počnemo. Ne radim ništa što ne bih uradila sebi ili svojoj porodici.</p></div>
-      <span class="potpis" data-otkrij>Dental Studio</span>
-      <small>lično, za svakog pacijenta</small>
+  <div class="traka" aria-hidden="true"><div data-traka>Implanti <em>·</em> Ljuspice <em>·</em> Bonding <em>·</em> Izbjeljivanje <em>·</em> Digitalni plan <em>·</em> Implanti <em>·</em> Ljuspice <em>·</em> Bonding <em>·</em></div></div>
+
+  <section class="izjava"><div class="omot">
+    <p class="kapa">Kako razmišljamo</p>
+    <p class="recenica" data-otkrivanje>Dobar osmijeh ne počinje bušilicom. Počinje razgovorom, snimkom i planom koji razumijete prije nego što sjednete u stolicu.</p>
+    <div class="dole">
+      <figure class="paralaksa" data-zavjesa><img src="mediji/stomatolog/svjetlo/pregled.webp" alt="Doktorica pregleda pacijentkinju" loading="lazy" data-pomak="-0.08"></figure>
+      <p data-otkrij>Ovdje ide vaša priča: ko radi, kako radite i zašto vam se ljudi vraćaju.</p>
     </div>
   </div></section>
 
-  <section class="brige" id="brige"><div class="omot">
-    <div class="glava"><div><p class="kapa">Prije nego što dođete</p><h2 class="naslov" data-otkrij>Čega se najviše <em>bojite?</em></h2></div><p class="uvodna" data-otkrij>Izaberite. Odgovor je kratak i iskren.</p></div>
-    <div class="izbor" role="radiogroup" aria-label="Briga">
-      <input type="radio" name="briga" id="b1" checked><label for="b1">Bola</label>
-      <input type="radio" name="briga" id="b2"><label for="b2">Cijene</label>
-      <input type="radio" name="briga" id="b3"><label for="b3">Stida</label>
-      <input type="radio" name="briga" id="b4"><label for="b4">Vremena</label>
-    </div>
-    <div class="panel p1"><div><blockquote>Ništa ne radimo dok ne kažete da ste spremni.</blockquote><p>Anestezija djeluje prije nego što počnemo, a dogovaramo i znak za pauzu. Ako vas nešto zaboli, stajemo.</p><ul><li>Znak za pauzu u svakom trenutku</li><li>Objašnjavam svaki korak prije nego što ga uradim</li></ul></div><figure><img src="mediji/stomatolog/svjetlo/smijeh-pacijent.webp" alt="Opušten pacijent u stolici" loading="lazy"></figure></div>
-    <div class="panel p2"><div><blockquote>Cijenu znate prije nego što sjednete u stolicu.</blockquote><p>Poslije pregleda dobijate plan i cijenu na papiru. Ako se nešto promijeni, prvo razgovaramo.</p><ul><li>Bez skrivenih stavki</li><li>Možemo raditi u fazama</li></ul></div><figure><img src="mediji/stomatolog/svjetlo/muskarac.webp" alt="Nasmijan pacijent" loading="lazy" style="object-position:50% 20%"></figure></div>
-    <div class="panel p3"><div><blockquote>Ovdje niko ne sudi. Ništa me ne može iznenaditi.</blockquote><p>Mnogi godinama odlažu dolazak. Nije važno koliko je prošlo, važno je da ste došli. Krećemo od onoga što vam najviše smeta.</p><ul><li>Bez prigovora i predavanja</li><li>Plan po vašem tempu</li></ul></div><figure><img src="mediji/stomatolog/svjetlo/portret.webp" alt="Nasmijana pacijentkinja" loading="lazy" style="object-position:50% 25%"></figure></div>
-    <div class="panel p4"><div><blockquote>Dolazite na zakazano i ne čekate.</blockquote><p>Termine planiramo sa dovoljno vremena, pa ne žurimo i ne kasnimo. Ako vam je teško da dođete često, spajamo posjete.</p><ul><li>Poruka dan prije termina</li><li>Manje dolazaka kad god može</li></ul></div><figure><img src="mediji/stomatolog/svjetlo/hero.webp" alt="Nasmijana pacijentkinja" loading="lazy" style="object-position:50% 30%"></figure></div>
-  </div></section>
-
-  <section class="posjeta" id="posjeta"><div class="omot">
-    <div class="glava"><div><p class="kapa">Prva posjeta</p><h2 class="naslov" data-otkrij>Minut po <em>minut</em></h2></div><p class="uvodna" data-otkrij>Da znate šta vas čeka čim uđete. Prva posjeta traje oko 45 minuta.</p></div>
-    <ol data-otkrij>
-      <li><span class="min">0 min</span><b class="vel">00<i>′</i></b><h3>Razgovor</h3><p>Pričamo o tome šta vas muči i šta želite. Bez instrumenata.</p></li>
-      <li><span class="min">10 min</span><b class="vel">10<i>′</i></b><h3>Pregled</h3><p>Pažljivo pregledam zube i desni i govorim vam šta vidim.</p></li>
-      <li><span class="min">25 min</span><b class="vel">25<i>′</i></b><h3>Snimak i objašnjenje</h3><p>Zajedno gledamo snimak na ekranu, pa vidite isto što i ja.</p></li>
-      <li><span class="min">40 min</span><b class="vel">40<i>′</i></b><h3>Plan i cijena</h3><p>Dobijate plan i cijenu na papiru. Odluku donosite kod kuće, bez pritiska.</p></li>
-    </ol>
-  </div></section>
-
-  <section class="problemi" id="problemi"><div class="omot">
-    <div class="glava"><div><p class="kapa">Po problemu</p><h2 class="naslov" data-otkrij>Šta vas <em>muči?</em></h2></div><p class="uvodna" data-otkrij>Ne morate znati kako se tretman zove. Krenite od onoga što osjećate.</p></div>
+  <section class="vrata"><div class="omot">
+    <div class="glava"><h2 class="naslov" data-otkrij>Šta biste <em>promijenili?</em></h2><p class="uvodna" data-otkrij>Ne morate znati kako se tretman zove. Krenite od onoga što vam smeta.</p></div>
     <ul>
-      <li data-otkrij><a href="#zakazivanje"><figure><img src="mediji/stomatolog/svjetlo/l-bol.webp" alt="3D prikaz zuba sa upaljenim nervom" loading="lazy"></figure><div class="tekst"><h3>Boli me</h3><p>Uzrok tražimo odmah, a bol smirujemo već na prvoj posjeti.</p><span class="dalje">Najraniji termin →</span></div></a></li>
-      <li data-otkrij style="--kasni:.08s"><a href="#zakazivanje"><figure><img src="mediji/stomatolog/svjetlo/l-osmijeh.webp" alt="3D prikaz zuba, pola požutjelo i pola bijelo" loading="lazy"></figure><div class="tekst"><h3>Hoću ljepši osmijeh</h3><p>Izbjeljivanje, bonding ili ljuspice, zavisno od toga šta vam treba.</p><span class="dalje">Razgovarajmo →</span></div></a></li>
-      <li data-otkrij><a href="#zakazivanje"><figure><img src="mediji/stomatolog/svjetlo/kartica-implant.webp" alt="3D prikaz implanta, nosača i krunice u vilici" loading="lazy" style="object-position:50% 30%"></figure><div class="tekst"><h3>Fali mi zub</h3><p>Implant, most ili proteza. Na pregledu vidimo šta je za vas.</p><span class="dalje">Pregled i plan →</span></div></a></li>
-      <li data-otkrij style="--kasni:.08s"><a href="#zakazivanje"><figure><img src="mediji/stomatolog/svjetlo/l-dijete.webp" alt="3D prikaz mliječnih zuba i dječje četkice" loading="lazy"></figure><div class="tekst"><h3>Dovodim dijete</h3><p>Prva posjeta je igra i upoznavanje. Bez straha, bez žurbe.</p><span class="dalje">Zakažite →</span></div></a></li>
+      <li data-otkrij><a class="svijetla" href="#implanti"><img src="mediji/stomatolog/svjetlo/kartica-implant.webp" alt="3D prikaz implanta, nosača i krunice u vilici" loading="lazy"><span class="dalje">→</span><h3>Zub koji fali</h3><p>Implant koji izgleda i radi kao vaš zub.</p></a></li>
+      <li data-otkrij style="--kasni:.1s"><a href="#estetika"><img src="mediji/stomatolog/svjetlo/smijeh-pacijent.webp" alt="Nasmijan pacijent u stolici" loading="lazy"><span class="dalje">→</span><h3>Boju i oblik</h3><p>Izbjeljivanje, bonding ili ljuspice, zavisno od uzroka.</p></a></li>
+      <li data-otkrij style="--kasni:.2s"><a href="#estetika"><img src="mediji/stomatolog/svjetlo/portret.webp" alt="Nasmijana žena" loading="lazy" style="object-position:50% 28%"><span class="dalje">→</span><h3>Osmijeh</h3><p>Da se smijete bez razmišljanja.</p></a></li>
+      <li data-otkrij style="--kasni:.3s"><a class="tamna" href="#plan"><img src="mediji/stomatolog/svjetlo/vilica-prije.webp" alt="3D prikaz neravnih zuba" loading="lazy"><span class="dalje">→</span><h3>Raspored</h3><p>Razmaci i zubi van reda.</p></a></li>
     </ul>
   </div></section>
 
-  <section class="prostor" id="prostor"><div class="omot">
-    <div class="mozaik"><figure data-zavjesa><img src="mediji/stomatolog/svjetlo/ordinacija-c.webp" alt="Prostor za pregled" loading="lazy"></figure><figure data-zavjesa><img src="mediji/stomatolog/svjetlo/ordinacija-b.webp" alt="Stomatološka stolica" loading="lazy"></figure><figure data-zavjesa><img src="mediji/stomatolog/svjetlo/lampa.webp" alt="Oprema ordinacije" loading="lazy"></figure><figure data-zavjesa><img src="mediji/stomatolog/svjetlo/ordinacija-a.webp" alt="Ordinacija" loading="lazy"></figure></div>
-    <div>
-      <p class="kapa">Ordinacija</p>
-      <h2 data-otkrij>Šta vidite kad <em>uđete</em></h2>
-      <p data-otkrij>Mirno mjesto, bez gužve u čekaonici. Instrumenti se sterilišu poslije svakog pacijenta, a ono što je jednokratno, koristi se jednom.</p>
-      <p data-otkrij>Dođite ranije ako želite da se opustite. Kafa ili čaša vode su tu.</p>
+  <section class="plan tamno" id="plan"><div class="omot">
+    <div class="glava"><div><p class="kapa">Prije i poslije</p><h2 class="naslov" data-otkrij>Razliku vidite <em>prije nas</em></h2></div><p class="uvodna" data-otkrij>Na 3D modelu vaših zuba pokazujemo šta mijenjamo i kako će izgledati, prije nego što bilo šta radimo.</p></div>
+    <div class="pp" data-prije-poslije data-otkrij>
+      <img src="mediji/stomatolog/svjetlo/vilica-poslije.webp" alt="3D prikaz ravnih i bijelih zuba, poslije tretmana">
+      <img class="pp-prije" src="mediji/stomatolog/svjetlo/vilica-prije.webp" alt="3D prikaz neravnih i požutjelih zuba, prije tretmana">
+      <span class="pp-linija" aria-hidden="true"></span>
+      <b class="lijevo">Prije</b><b class="desno">Poslije</b>
+      <input type="range" min="0" max="100" value="50" aria-label="Uporedi prije i poslije">
+    </div>
+    <p class="napomena">3D ilustracija digitalnog plana. Povucite liniju da uporedite.</p>
+    <div class="tri">
+      <div data-otkrij><b>01</b><h3>Simetrija</h3><p>Sredina osmijeha, linija rubova i položaj svakog zuba u odnosu na lice.</p></div>
+      <div data-otkrij style="--kasni:.1s"><b>02</b><h3>Proporcija</h3><p>Širina i dužina zuba koje odgovaraju vašim usnama i crtama lica.</p></div>
+      <div data-otkrij style="--kasni:.2s"><b>03</b><h3>Nijansa</h3><p>Boja koja je svijetla, a i dalje izgleda kao da je vaša.</p></div>
     </div>
   </div></section>
 
-  <section class="put tamno" id="put"><div class="omot">
-    <div><p class="kapa">Moj put <span class="primjer">primjer</span></p><h2 data-otkrij>Znanje koje se <em>vidi</em></h2></div>
+  <section class="implant tamno put" id="implanti" data-sekvenca data-okvira="127" data-cifre="3" data-put="mediji/stomatolog/implant/"><div class="drzac"><div class="omot par">
+    <div>
+      <p class="kapa">Put implanta</p>
+      <h2 data-otkrij>Od praznine do <em>zagrižaja</em></h2>
+      <ol>
+        <li data-korak="1" data-od="0"><b>Korak 01</b><h3>Pregled i 3D snimak</h3><p>Snimak pokazuje koliko ima kosti, gdje prolaze nervi i kakve su desni. Bez toga nema plana.</p><dl><div><dt>Trajanje</dt><dd>30–60 min</dd></div><div><dt>Osjećate</dt><dd>ništa</dd></div></dl></li>
+        <li data-korak="2" data-od="0.1"><b>Korak 02</b><h3>Digitalni plan</h3><p>Na snimku određujemo položaj, dužinu i ugao implanta. Plan i cijenu dobijate napisane.</p><dl><div><dt>Trajanje</dt><dd>nekoliko dana</dd></div><div><dt>Vaš dio</dt><dd>pitanja</dd></div></dl></li>
+        <li data-korak="3" data-od="0.2"><b>Korak 03</b><h3>Ugradnja implanta</h3><p>U lokalnoj anesteziji implant se uvrće u kost, tačno na mjesto iz plana. Većina ljudi kaže da je lakše od vađenja zuba.</p><dl><div><dt>Trajanje</dt><dd>30–60 min</dd></div><div><dt>Poslije</dt><dd>nekoliko dana mirovanja</dd></div></dl></li>
+        <li data-korak="4" data-od="0.39"><b>Korak 04</b><h3>Srastanje</h3><p>Kost raste oko implanta i čvrsto ga prihvata. Kapica na vrhu oblikuje desni, a privremeni zub čuva izgled.</p><dl><div><dt>Trajanje</dt><dd>3–6 mjeseci</dd></div><div><dt>Kontrole</dt><dd>po dogovoru</dd></div></dl></li>
+        <li data-korak="5" data-od="0.57"><b>Korak 05</b><h3>Nosač</h3><p>Kapica se skida i na implant se pričvrsti nosač, veza između implanta i krunice.</p><dl><div><dt>Trajanje</dt><dd>jedna posjeta</dd></div><div><dt>Osjećate</dt><dd>blag pritisak</dd></div></dl></li>
+        <li data-korak="6" data-od="0.74"><b>Korak 06</b><h3>Krunica</h3><p>Krunica izrađena po obliku i boji vaših zuba sjeda na nosač. Grizete i čistite kao svoj zub.</p><dl><div><dt>Trajanje</dt><dd>1–2 posjete</dd></div><div><dt>Njega</dt><dd>kao za svoje zube</dd></div></dl></li>
+      </ol>
+      <p class="fusnota">Trajanja su okvirna. Vaš plan zavisi od snimka i zdravlja desni i kosti.</p>
+    </div>
+    <div class="slika">
+      <div class="kadar">
+        <img src="mediji/stomatolog/implant/126.webp" alt="3D presjek vilice sa ugrađenim implantom, nosačem i krunicom" loading="lazy">
+        <canvas width="576" height="720" role="img" aria-label="3D presjek vilice: snimak, plan, ugradnja implanta, srastanje, nosač i krunica"></canvas>
+      </div>
+      <div class="brojac" aria-hidden="true"><span><b data-broj>01</b> / 06</span><span data-ime-koraka>Pregled i 3D snimak</span></div>
+      <div class="tok" aria-hidden="true"><i data-tok></i></div>
+    </div>
+  </div></div></section>
+
+  <section class="poredjenje" id="estetika"><div class="omot">
+    <div class="glava"><div><p class="kapa">Estetika</p><h2 class="naslov" data-otkrij>Ljuspice, bonding ili <em>izbjeljivanje?</em></h2></div><p class="uvodna" data-otkrij>Tri načina da promijenite osmijeh. Razlikuju se po tome koliko zahvata traže i koliko traju.</p></div>
+    <figure class="paralaksa" data-zavjesa><img src="mediji/stomatolog/svjetlo/ordinacija-c.webp" alt="Svijetla ordinacija sa stolicom" loading="lazy" data-pomak="-0.06"></figure>
+    <div class="kartice">
+      <article data-otkrij><h3>Ljuspice</h3><dl>
+        <div><dt>Šta rješava</dt><dd>boju, oblik i manje razmake</dd></div>
+        <div><dt>Posjete</dt><dd>2 do 3</dd></div>
+        <div><dt>Brušenje</dt><dd>tanak sloj</dd></div>
+        <div><dt>Koliko traje</dt><dd>10 i više godina</dd></div>
+        <div><dt>Cijena od</dt><dd>250 € <span class="primjer">primjer</span></dd></div>
+      </dl></article>
+      <article class="istaknuto" data-otkrij style="--kasni:.1s"><h3>Bonding</h3><dl>
+        <div><dt>Šta rješava</dt><dd>okrnjen rub i mali razmak</dd></div>
+        <div><dt>Posjete</dt><dd>najčešće jedna</dd></div>
+        <div><dt>Brušenje</dt><dd>malo ili nimalo</dd></div>
+        <div><dt>Koliko traje</dt><dd>3 do 7 godina</dd></div>
+        <div><dt>Cijena od</dt><dd>60 € <span class="primjer">primjer</span></dd></div>
+      </dl></article>
+      <article data-otkrij style="--kasni:.2s"><h3>Izbjeljivanje</h3><dl>
+        <div><dt>Šta rješava</dt><dd>samo boju</dd></div>
+        <div><dt>Posjete</dt><dd>1 do 2</dd></div>
+        <div><dt>Brušenje</dt><dd>nema</dd></div>
+        <div><dt>Koliko traje</dt><dd>1 do 2 godine</dd></div>
+        <div><dt>Cijena od</dt><dd>120 € <span class="primjer">primjer</span></dd></div>
+      </dl></article>
+    </div>
+    <div class="savjet"><p data-otkrij>Najmanji zahvat koji daje rezultat koji želite obično je i najbolji.</p><a class="dugme puno" href="#konsultacija">Pitajte za svoj slučaj →</a></div>
+  </div></section>
+
+  <section class="implant tamno tok-orto" id="ortodoncija" data-sekvenca data-okvira="90" data-cifre="2" data-put="mediji/stomatolog/orto/"><div class="drzac"><div class="omot par">
+    <div>
+      <p class="kapa">Ortodoncija u pokretu</p>
+      <h2 data-otkrij>Od krivih zuba do <em>ravnog osmijeha</em></h2>
+      <ol>
+        <li data-korak="1" data-od="0"><b>Korak 01</b><h3>Početno stanje</h3><p>Zubi su neravni ili zbijeni. Na pregledu snimamo vilicu i dogovaramo cilj.</p><dl><div><dt>Trajanje</dt><dd>jedna posjeta</dd></div><div><dt>Osjećate</dt><dd>ništa</dd></div></dl></li>
+        <li data-korak="2" data-od="0.08"><b>Korak 02</b><h3>Postavljamo aparatić</h3><p>Na zube se lijepe bravice, a kroz njih prolazi tanka žica. Prvih dana su zubi osjetljivi.</p><dl><div><dt>Trajanje</dt><dd>jedna posjeta</dd></div><div><dt>Prvih dana</dt><dd>blaga osjetljivost</dd></div></dl></li>
+        <li data-korak="3" data-od="0.21"><b>Korak 03</b><h3>Zubi se pomjeraju</h3><p>Žica lagano pritiska zube i oni se mjesec po mjesec pomjeraju na svoje mjesto. Na kontrolama je podešavamo.</p><dl><div><dt>Trajanje</dt><dd>okvirno 1 do 2 godine</dd></div><div><dt>Kontrole</dt><dd>otprilike jednom mjesečno</dd></div></dl></li>
+        <li data-korak="4" data-od="0.58"><b>Korak 04</b><h3>Skidamo aparatić</h3><p>Kad su zubi na mjestu, bravice se skidaju, a zubi se očiste i ispoliraju.</p><dl><div><dt>Trajanje</dt><dd>jedna posjeta</dd></div><div><dt>Osjećate</dt><dd>ništa</dd></div></dl></li>
+        <li data-korak="5" data-od="0.74"><b>Korak 05</b><h3>Folija čuva rezultat</h3><p>Prozirna folija se navlači na zube i drži ih na mjestu, jer imaju običaj da se vrate. Obično se nosi noću.</p><dl><div><dt>Trajanje</dt><dd>dugo, po dogovoru</dd></div><div><dt>Nošenje</dt><dd>obično noću</dd></div></dl></li>
+      </ol>
+      <p class="fusnota">Trajanja su okvirna. Vaš plan zavisi od zuba, godina i cilja, a utvrđujemo ga na pregledu.</p>
+    </div>
+    <div class="slika">
+      <div class="kadar">
+        <img src="mediji/stomatolog/orto/89.webp" alt="3D prikaz ravnih zuba sa providnom folijom koja ih drži na mjestu" loading="lazy">
+        <canvas width="960" height="600" role="img" aria-label="3D prikaz: neravni zubi, aparatić, pomjeranje zuba, skidanje aparatića i folija na zubima"></canvas>
+      </div>
+      <div class="brojac" aria-hidden="true"><span><b data-broj>01</b> / 05</span><span data-ime-koraka>Početno stanje</span></div>
+      <div class="tok" aria-hidden="true"><i data-tok></i></div>
+    </div>
+  </div></div></section>
+
+  <section class="proteze" id="proteze"><div class="omot">
+    <div class="glava"><div><p class="kapa">Protetika</p><h2 class="naslov" data-otkrij>Kad fali <em>više zuba</em></h2></div><p class="uvodna" data-otkrij>Most, proteza ili proteza na implantima. Pravo rješenje zavisi od toga koliko zuba fali i kakva je kost, a to vidimo na pregledu.</p></div>
+    <div class="cetiri">
+      <article data-otkrij>
+        <div class="slika3d"><img src="mediji/stomatolog/svjetlo/proteza-most.webp" alt="3D prikaz mosta od tri krunice iznad dva brušena zuba" loading="lazy"><b>01</b></div>
+        <div class="tekst"><h3>Most</h3><p>Fali jedan ili dva zuba, a susjedni su čvrsti. Krunice na susjednim zubima nose zub koji fali.</p>
+        <dl><div><dt>Nosi se</dt><dd>stalno, ne skida se</dd></div><div><dt>Izrada</dt><dd>okvirno 1 do 2 sedmice</dd></div></dl></div>
+      </article>
+      <article data-otkrij style="--kasni:.08s">
+        <div class="slika3d"><img src="mediji/stomatolog/svjetlo/proteza-djelimicna.webp" alt="3D prikaz djelimične proteze sa metalnom osnovom iznad vilice" loading="lazy"><b>02</b></div>
+        <div class="tekst"><h3>Djelimična proteza</h3><p>Fali više zuba na različitim mjestima. Lagana metalna osnova sa kopčama drži nove zube na mjestu.</p>
+        <dl><div><dt>Nosi se</dt><dd>skida se za čišćenje</dd></div><div><dt>Izrada</dt><dd>nekoliko posjeta</dd></div></dl></div>
+      </article>
+      <article data-otkrij style="--kasni:.16s">
+        <div class="slika3d"><img src="mediji/stomatolog/svjetlo/proteza-totalna.webp" alt="3D prikaz gornje i donje totalne proteze" loading="lazy"><b>03</b></div>
+        <div class="tekst"><h3>Totalna proteza</h3><p>Kad u vilici nema zuba. Gornja, donja ili obje, po mjeri vaših desni i osmijeha.</p>
+        <dl><div><dt>Nosi se</dt><dd>skida se za čišćenje</dd></div><div><dt>Izrada</dt><dd>nekoliko posjeta</dd></div></dl></div>
+      </article>
+      <article data-otkrij style="--kasni:.24s">
+        <div class="slika3d"><img src="mediji/stomatolog/svjetlo/proteza-implanti.webp" alt="3D prikaz donje proteze iznad četiri implanta" loading="lazy"><b>04</b></div>
+        <div class="tekst"><h3>Proteza na implantima</h3><p>Proteza se kopča na dva do četiri implanta. Ne klizi, ne treba joj ljepilo i grize se sigurnije.</p>
+        <dl><div><dt>Nosi se</dt><dd>kopča se, skida se za čišćenje</dd></div><div><dt>Izrada</dt><dd>po planu implanata</dd></div></dl></div>
+      </article>
+    </div>
+    <p class="fusnota">Trajanja su okvirna. Koje rješenje je za vas utvrđujemo na pregledu, uz snimak.</p>
+  </div></section>
+
+  <section class="koraci" data-koraci><div class="omot">
+    <div class="lijevo">
+      <p class="kapa">Digitalni plan</p>
+      <h2 class="naslov" data-otkrij>Prvo proba, <em>pa zahvat</em></h2>
+      <div class="slike">
+        <img src="mediji/stomatolog/svjetlo/lampa.webp" alt="Stomatološka lampa nad stolicom" loading="lazy">
+        <img src="mediji/stomatolog/svjetlo/dva-doktora.webp" alt="Doktori planiraju na ekranu" loading="lazy" style="object-position:50% 40%">
+        <img src="mediji/stomatolog/svjetlo/smijeh-pacijent.webp" alt="Pacijent sa osmijehom nakon probe" loading="lazy">
+        <img src="mediji/stomatolog/svjetlo/ordinacija-a.webp" alt="Ordinacija spremna za zahvat" loading="lazy">
+      </div>
+    </div>
     <ol>
-      <li data-otkrij><em>2009</em><div><h3>Stomatološki fakultet</h3><p>Diploma i prve godine rada uz iskusne kolege.</p></div></li>
-      <li data-otkrij><em>2014</em><div><h3>Specijalizacija</h3><p>Protetika i estetika osmijeha.</p></div></li>
-      <li data-otkrij><em>2019</em><div><h3>Kursevi u inostranstvu</h3><p>Implantologija i digitalno planiranje.</p></div></li>
-      <li data-otkrij><em>danas</em><div><h3>Moja ordinacija</h3><p>Mjesto gdje svaki pacijent ima vremena i odgovor.</p></div></li>
+      <li><b>01</b><figure><img src="mediji/stomatolog/svjetlo/lampa.webp" alt="Stomatološka lampa nad stolicom" loading="lazy"></figure><h3>Snimimo</h3><p>Snimak i fotografije lica i osmijeha. Iz njih vidimo ono što se u ogledalu ne vidi.</p></li>
+      <li><b>02</b><figure><img src="mediji/stomatolog/svjetlo/dva-doktora.webp" alt="Doktori planiraju na ekranu" loading="lazy"></figure><h3>Oblikujemo</h3><p>Novi oblik zuba planiramo na modelu i provjeravamo kako se uklapa u zagrižaj.</p></li>
+      <li><b>03</b><figure><img src="mediji/stomatolog/svjetlo/smijeh-pacijent.webp" alt="Pacijent sa osmijehom nakon probe" loading="lazy"></figure><h3>Probate</h3><p>Privremeni nacrt stavljamo u usta. Mijenjamo dok vam se ne dopadne.</p></li>
+      <li><b>04</b><figure><img src="mediji/stomatolog/svjetlo/ordinacija-a.webp" alt="Ordinacija spremna za zahvat" loading="lazy"></figure><h3>Radimo</h3><p>Tek kad ste zadovoljni probom, radimo po planu koji ste već vidjeli.</p></li>
     </ol>
   </div></section>
 
-  <section class="utisci" id="utisci"><div class="omot">
-    <p class="kapa">Utisci <span class="primjer">primjer</span></p>
-    <blockquote class="veliki" data-otkrij>Prvi put sam izašla od zubara <em>nasmijana.</em></blockquote>
-    <p class="ko">Ovdje ide pravi utisak vašeg pacijenta.</p>
-    <div class="dva">
-      <div data-otkrij><blockquote>Svaki korak mi je objašnjen, pa me nije bilo strah.</blockquote><p>Ovdje ide pravi utisak vašeg pacijenta.</p></div>
-      <div data-otkrij style="--kasni:.1s"><blockquote>Cijenu sam znao od prvog dana i nije se promijenila.</blockquote><p>Ovdje ide pravi utisak vašeg pacijenta.</p></div>
+  <section class="doktor" id="ordinacija"><div class="omot">
+    <figure class="paralaksa" data-zavjesa><img src="mediji/stomatolog/svjetlo/doktorica-b.webp" alt="Doktorica u ordinaciji" loading="lazy" style="object-position:50% 25%" data-pomak="-0.07"></figure>
+    <div class="tekst">
+      <p class="kapa">Ko vodi vaš plan</p>
+      <h2 data-otkrij>Jedan doktor, <em>od snimka do krunice</em></h2>
+      <p data-otkrij>Vaš plan ne prelazi iz ruke u ruku. Isti doktor koji ga pravi, taj ga i izvodi.</p>
+      <ul>
+        <li data-otkrij><b>I</b><span>Pod uvećanjem, jer se rubovi mjere u desetinkama milimetra.</span></li>
+        <li data-otkrij style="--kasni:.1s"><b>II</b><span>Sa napisanim planom i cijenom prije prvog zahvata.</span></li>
+        <li data-otkrij style="--kasni:.2s"><b>III</b><span>Sa kontrolom poslije, jer posao nije gotov kad ustanete iz stolice.</span></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="prostor" id="galerija">
+    <div class="omot glava"><h2 class="naslov" data-otkrij>Prostor <em>i ljudi</em></h2><p class="uvodna">Povucite u stranu.</p></div>
+    <div class="niz" tabindex="0" aria-label="Galerija"><figure><img src="mediji/stomatolog/svjetlo/ordinacija-a.webp" alt="Ordinacija" loading="lazy"></figure><figure><img src="mediji/stomatolog/svjetlo/pregled.webp" alt="Pregled u ordinaciji" loading="lazy"></figure><figure><img src="mediji/stomatolog/svjetlo/ordinacija-b.webp" alt="Stomatološka stolica" loading="lazy"></figure><figure><img src="mediji/stomatolog/svjetlo/lampa.webp" alt="Oprema ordinacije" loading="lazy"></figure><figure><img src="mediji/stomatolog/svjetlo/ordinacija-c.webp" alt="Prostor za pregled" loading="lazy"></figure><figure><img src="mediji/stomatolog/svjetlo/dva-doktora.webp" alt="Planiranje na ekranu" loading="lazy"></figure></div>
+  </section>
+
+  <section class="izvana"><div class="omot">
+    <figure class="paralaksa" data-zavjesa><img src="mediji/stomatolog/premium/kotor.webp" alt="Crkva u starom gradu ispod planine" loading="lazy" data-pomak="-0.07"></figure>
+    <div>
+      <p class="kapa">Za pacijente iz inostranstva</p>
+      <h2 data-otkrij>Dvije posjete, <em>jasan raspored</em></h2>
+      <ol>
+        <li data-otkrij><b>Prije puta</b><h3>Pošaljete snimak</h3><p>Dobijate okvirni plan, trajanje i cijenu.</p></li>
+        <li data-otkrij style="--kasni:.1s"><b>Prvi dolazak</b><h3>Pregled i zahvat</h3><p>Plan potvrđujemo uživo i radimo prvi dio.</p></li>
+        <li data-otkrij style="--kasni:.2s"><b>Između</b><h3>Pratimo vas</h3><p>Javljate kako ste, šaljete fotografije, mi odgovaramo.</p></li>
+        <li data-otkrij style="--kasni:.3s"><b>Drugi dolazak</b><h3>Završetak</h3><p>Krunica ili ljuspice, provjera i uputstvo za njegu.</p></li>
+      </ol>
+    </div>
+  </div></section>
+
+  <section class="ulaganje tamno" id="usluge"><div class="omot">
+    <p class="kapa">Ulaganje</p>
+    <h2 class="naslov" data-otkrij>Plaćate kako <em>napredujemo</em></h2>
+    <div class="faze">
+      <div data-otkrij><b>I</b><h3>Plan</h3><p>Pregled, snimak i napisan prijedlog sa cijenom. Poslije njega odlučujete.</p></div>
+      <div data-otkrij style="--kasni:.1s"><b>II</b><h3>Zahvat</h3><p>Glavni dio posla, plaća se kad počne.</p></div>
+      <div data-otkrij style="--kasni:.2s"><b>III</b><h3>Završetak</h3><p>Krunica ili ljuspice i kontrola. Ostatak plaćate na kraju.</p></div>
+    </div>
+    <p class="kapa">Tretmani <span class="primjer">primjer cijena</span></p>
+    <ul class="usluge"><li data-otkrij><a href="#konsultacija"><img src="mediji/stomatolog/svjetlo/pregled.webp" alt="" loading="lazy"><span><h3>Pregled i savjet</h3><small>Razgovor, pregled i plan liječenja.</small></span><span class="cijena">20 €</span></a></li><li data-otkrij><a href="#konsultacija"><img src="mediji/stomatolog/svjetlo/ordinacija-a.webp" alt="" loading="lazy"><span><h3>Čišćenje kamenca</h3><small>Uklanjanje naslaga i poliranje.</small></span><span class="cijena">35 €</span></a></li><li data-otkrij><a href="#konsultacija"><img src="mediji/stomatolog/svjetlo/lampa.webp" alt="" loading="lazy"><span><h3>Izbjeljivanje</h3><small>Svjetliji osmijeh uz nadzor doktora.</small></span><span class="cijena">od 120 €</span></a></li><li data-otkrij><a href="#konsultacija"><img src="mediji/stomatolog/svjetlo/doktorica-b.webp" alt="" loading="lazy"><span><h3>Ortodoncija</h3><small>Aparatići i ravnanje zuba.</small></span><span class="cijena">od 600 €</span></a></li><li data-otkrij><a href="#konsultacija"><img src="mediji/stomatolog/svjetlo/ordinacija-b.webp" alt="" loading="lazy"><span><h3>Implanti i krunice</h3><small>Nadoknada zuba koji nedostaje.</small></span><span class="cijena">od 500 €</span></a></li><li data-otkrij><a href="#konsultacija"><img src="mediji/stomatolog/svjetlo/dva-doktora.webp" alt="" loading="lazy"><span><h3>Dječja stomatologija</h3><small>Strpljivo i bez straha.</small></span><span class="cijena">15 €</span></a></li></ul>
+  </div></section>
+
+  <section class="utisci"><div class="omot">
+    <p class="kapa">Utisci pacijenata <span class="primjer">primjer</span></p>
+    <h2 class="naslov" data-otkrij>Šta kažu <em>pacijenti</em></h2>
+    <div class="gomila">
+      <article><figure data-zavjesa><img src="mediji/stomatolog/svjetlo/portret.webp" alt="Nasmijana žena" loading="lazy" style="object-position:50% 26%"></figure><div><blockquote>Godinama sam se smijala zatvorenih usta. Sad o tome više ne razmišljam.</blockquote><p>Ovdje ide pravi utisak vašeg pacijenta.</p></div></article>
+      <article><figure data-zavjesa><img src="mediji/stomatolog/svjetlo/muskarac.webp" alt="Nasmijan muškarac" loading="lazy" style="object-position:50% 18%"></figure><div><blockquote>Najviše me iznenadilo što sam u svakom trenutku znao šta slijedi.</blockquote><p>Ovdje ide pravi utisak vašeg pacijenta.</p></div></article>
+      <article><figure data-zavjesa><img src="mediji/stomatolog/svjetlo/smijeh-pacijent.webp" alt="Nasmijan pacijent u stolici" loading="lazy"></figure><div><blockquote>Plan sam vidio prije prvog zahvata, pa sam znao šta plaćam i šta dobijam.</blockquote><p>Ovdje ide pravi utisak vašeg pacijenta.</p></div></article>
     </div>
   </div></section>
   
 
-  <section class="cijene" id="cijene"><div class="omot">
-    <div class="lijevo">
-      <p class="kapa">Cijene <span class="primjer">primjer cijena</span></p>
-      <h2 data-otkrij>Bez <em>iznenađenja</em></h2>
-      <p>Tačnu cijenu za vas dobijate na papiru poslije pregleda. Veće radove možemo podijeliti u faze.</p>
-      <a class="dugme" href="#zakazivanje">Pitajte za plan plaćanja</a>
-    </div>
+  <section class="pitanja" id="pitanja"><div class="omot par">
+    <div class="lijevo"><p class="kapa">Česta pitanja</p><h2 class="naslov">Prije nego <em>pozovete</em></h2><p>Ako vaše pitanje nije ovdje, pozovite ili pišite. Odgovaramo kao da ste u ordinaciji.</p></div>
     <div>
-      <ul><li data-otkrij><img src="mediji/stomatolog/svjetlo/pregled.webp" alt="" loading="lazy"><div><h3>Pregled i savjet</h3><small>Razgovor, pregled i plan liječenja.</small></div><span class="iznos">20 €</span></li><li data-otkrij><img src="mediji/stomatolog/svjetlo/dva-doktora.webp" alt="" loading="lazy"><div><h3>Čišćenje kamenca</h3><small>Uklanjanje naslaga i poliranje.</small></div><span class="iznos">35 €</span></li><li data-otkrij><img src="mediji/stomatolog/svjetlo/ordinacija-a.webp" alt="" loading="lazy"><div><h3>Izbjeljivanje</h3><small>Svjetliji osmijeh uz nadzor doktora.</small></div><span class="iznos">od 120 €</span></li><li data-otkrij><img src="mediji/stomatolog/svjetlo/vilica-poslije.webp" alt="" loading="lazy"><div><h3>Ortodoncija</h3><small>Aparatići i ravnanje zuba.</small></div><span class="iznos">od 600 €</span></li><li data-otkrij><img src="mediji/stomatolog/svjetlo/proteza-most.webp" alt="" loading="lazy"><div><h3>Implanti i krunice</h3><small>Nadoknada zuba koji nedostaje.</small></div><span class="iznos">od 500 €</span></li><li data-otkrij><img src="mediji/stomatolog/svjetlo/proteza-implanti.webp" alt="" loading="lazy"><div><h3>Dječja stomatologija</h3><small>Strpljivo i bez straha.</small></div><span class="iznos">15 €</span></li></ul>
-      <p class="napomena">Cijena zavisi od nalaza. Prije svakog zahvata je znate.</p>
-    </div>
-  </div></section>
-
-  <section class="pitanja" id="pitanja"><div class="omot">
-    <div class="lijevo"><p class="kapa">Pitanja</p><h2 data-otkrij>Pitaju <em>me</em></h2><p>Ako vaše pitanje nije ovdje, pozovite. Rado odgovaram.</p></div>
-    <div>
-      <details open><summary>Boli li vađenje zuba?</summary><p>Ne bi trebalo. Prije vađenja zub i desni se dobro umrtve, pa osjećate pritisak, ali ne bol.</p></details>
-      <details><summary>Koliko traje plomba?</summary><p>Obično od pola sata do sat, zavisno od veličine i mjesta.</p></details>
-      <details><summary>Šta ako zakasnim?</summary><p>Javite se. Ako termin ne može da se skrati, dogovaramo novi, bez ljutnje.</p></details>
-      <details><summary>Primate li djecu?</summary><p>Da. Prva posjeta je upoznavanje, da dijete zavoli dolazak.</p></details>
-      <details><summary>Kako se plaća?</summary><p>Gotovinom ili karticom. Za veće radove dogovaramo plaćanje u fazama.</p></details>
-      <details><summary>Šta ako se jako bojim?</summary><p>Recite mi to odmah. Idemo polako, objašnjavam svaki korak i stajemo kad god kažete.</p></details>
+      <details><summary>Da li ugradnja implanta boli?</summary><p>Radi se u lokalnoj anesteziji, pa osjećate pritisak, a ne bol. Poslije su mogući otok i nelagodnost nekoliko dana.</p></details>
+      <details><summary>Koliko košta implant?</summary><p>Zavisi od broja implanata, stanja kosti i vrste krunice. Tačnu cijenu dobijate napisanu poslije pregleda i snimka, prije bilo kakvog zahvata.</p></details>
+      <details><summary>Može li svako dobiti implant?</summary><p>Ne uvijek odmah. Potrebne su zdrave desni i dovoljno kosti. Pušenje i neke bolesti povećavaju rizik, pa o tome razgovaramo unaprijed.</p></details>
+      <details><summary>Koliko traje implant?</summary><p>Uz dobru higijenu i redovne kontrole može trajati mnogo godina. Krunica na njemu se vremenom može mijenjati.</p></details>
+      <details><summary>Da li se ljuspice mogu skinuti?</summary><p>Pošto se ispod njih brusi tanak sloj gleđi, taj korak je trajan. Zato prvo pravimo probu.</p></details>
+      <details><summary>Hoće li mi zubi biti osjetljivi poslije izbjeljivanja?</summary><p>Kod nekih ljudi da, kratko. Obično prolazi za nekoliko dana.</p></details>
+      <details><summary>Šta ako se bojim zubara?</summary><p>Recite to odmah. Dogovaramo znak za pauzu, objašnjavamo svaki korak i ne požurujemo.</p></details>
     </div>
   </div></section>
 
-  <section class="dolazak" id="zakazivanje"><div class="okvir tamno"><div class="omot par">
+  <section class="konsultacija" id="konsultacija"><div class="okvir tamno"><div class="omot par">
     <div>
-      <p class="kapa">Kako do mene</p>
-      <h2 data-otkrij>Zakažite <em>razgovor</em></h2>
-      <p class="uvod">Izaberite šta vas muči i kad vam odgovara. Javljam se da potvrdim termin.</p>
+      <p class="kapa">Konsultacija</p>
+      <h2 class="naslov" data-otkrij>Krenimo od <em>razgovora</em></h2>
+      <figure class="paralaksa" data-zavjesa><img src="mediji/stomatolog/svjetlo/doktorica.webp" alt="Doktorica sa osmijehom u ordinaciji" loading="lazy" data-pomak="-0.06"></figure>
+      <p class="kapa">Ponesite ako imate</p>
+      <ul><li>Stare snimke zuba</li><li>Spisak lijekova koje pijete</li><li>Fotografiju osmijeha kakav ste imali ili biste željeli</li></ul>
+    </div>
+    <div class="kutija" data-otkrij><div class="zk" id="z1" data-bez-tima data-pacijent data-usluge="Pregled i savjet|Čišćenje kamenca|Izbjeljivanje|Ortodoncija|Implanti i krunice|Dječja stomatologija" data-dugme="Zatražite termin"></div></div>
+  </div></div></section>
+
+  <section class="kontakt" id="kontakt"><div class="omot">
+    <div><p class="kapa">Kontakt</p><h2 data-otkrij>Tu smo kad <em>zatreba</em></h2></div>
+    <div>
       <dl>
         <div><dt>Adresa</dt><dd>Ulica primjera 1, Podgorica</dd></div>
         <div><dt>Radno vrijeme</dt><dd>Pon–sub 9–19</dd></div>
-        <div><dt>Telefon</dt><dd><a href="#zakazivanje">067 000 000</a></dd></div>
+        <div><dt>Telefon</dt><dd><a href="#konsultacija">067 000 000</a></dd></div>
         
-        <div><dt>WhatsApp</dt><dd><a href="#zakazivanje">Pišite mi</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="#konsultacija">Pišite nam</a></dd></div>
       </dl>
-      <p class="hitno"><b>Boli vas zub?</b> Recite to čim pozovete, da vam nađem najraniji termin.</p>
+      <p class="napomena"><b>Boli vas zub?</b> Recite to čim pozovete, da vam nađemo najraniji mogući termin.</p>
     </div>
-    <div class="kutija" data-otkrij><h3>Termin</h3><p>Tri koraka: šta vas muči, dan i vrijeme.</p><div class="zk" id="z1" data-bez-tima data-pacijent data-usluge="Pregled i savjet|Čišćenje kamenca|Izbjeljivanje|Ortodoncija|Implanti i krunice|Dječja stomatologija" data-dugme="Zatražite termin"></div></div>
-  </div></div></section>
+  </div></section>
 </main>
 <footer class="dno"><div class="omot">
   <span class="ime">Dental Studio</span>
-  <span class="potpis">kod mene niste broj</span>
-  <div class="akcije"><a class="dugme puno" href="#zakazivanje">Zakažite razgovor →</a><a class="dugme" href="#zakazivanje">067 000 000</a></div>
-  <nav aria-label="Podnožje"><a href="#o-meni">O meni</a><a href="#brige">Strahovi</a><a href="#posjeta">Prva posjeta</a><a href="#problemi">Šta vas muči</a><a href="#cijene">Cijene</a><a href="#pitanja">Pitanja</a><a href="#zakazivanje">Termin</a></nav>
+  <div class="akcije"><a class="dugme puno" href="#konsultacija">Zatražite konsultaciju →</a><a class="dugme" href="#konsultacija">067 000 000</a></div>
+  <nav aria-label="Podnožje"><a href="#implanti">Implanti</a><a href="#estetika">Estetika</a><a href="#ortodoncija">Ortodoncija</a><a href="#proteze">Proteze</a><a href="#plan">Prije i poslije</a><a href="#usluge">Tretmani</a><a href="#pitanja">Pitanja</a><a href="#kontakt">Kontakt</a></nav>
 </div></footer>
 
 </body>
